@@ -10,13 +10,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--text); outline-
 .ul:hover { text-decoration-color: currentColor; }
 .g { color: var(--grey); }
 
-/* Variant bar */
-.variants { position: sticky; top: 0; z-index: 20; height: 40px; padding: 0 var(--pad); display: flex; align-items: center; gap: 8px; background: #000; }
-.variants a { height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 999px; font-size: 13px; font-weight: 500; color: #8e8d95; }
-.variants a:hover { color: #fff; }
-.variants a[aria-current] { background: #fff; color: #000; }
-.variants a:focus-visible { outline-color: #fff; }
-
 /* 4-column grid shared by every block */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gap); padding-inline: var(--pad); }
 section { padding-top: 160px; }
