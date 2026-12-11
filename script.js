@@ -1,15 +1,22 @@
-// Scale the name so its text spans a fixed share of the row (Framer "auto-fit").
-const name = document.querySelector('.name');
-const text = name.querySelector('.name-text');
-
-function fitName() {
-  const share = innerWidth <= 809 ? 0.74 : 0.4895;
-  const rowWidth = Math.min(innerWidth, innerWidth <= 809 ? innerWidth : 1440) - 2 * parseFloat(getComputedStyle(name).paddingLeft);
-  name.style.fontSize = '100px';
-  const w = text.getBoundingClientRect().width;
-  if (w) name.style.fontSize = (100 * rowWidth * share) / w + 'px';
-}
-
-fitName();
-document.fonts.ready.then(fitName);
-addEventListener('resize', fitName);
+// Clients: hover/focus fills the photo box (grey until assets/clients/<slug>.jpg exists)
+const photo = document.getElementById('photo');
+document.querySelectorAll('.client').forEach((el) => {
+  const img = new Image();
+  img.src = el.dataset.img;
+  const show = () => {
+    document.querySelectorAll('.client.on').forEach((c) => c.classList.remove('on'));
+    el.classList.add('on');
+    const ok = img.complete && img.naturalWidth;
+    photo.style.backgroundImage = ok ? `url("${el.dataset.img}")` : '';
+    photo.classList.toggle('has', !!ok);
+    const r = el.getBoundingClientRect(), h = photo.offsetHeight, w = photo.offsetWidth;
+    const left = Math.min(r.right + 24, innerWidth - w - 16);
+    photo.style.left = Math.max(16, left) + 'px';
+    photo.style.top = Math.max(16, Math.min(r.top + r.height / 2 - h / 2, innerHeight - h - 16)) + 'px';
+    photo.classList.add('on');
+  };
+  el.tabIndex = 0;
+  el.addEventListener('mouseenter', show);
+  el.addEventListener('focus', show);
+});
+document.querySelector('.clients-list').addEventListener('mouseleave', () => { photo.classList.remove('on'); document.querySelectorAll('.client.on').forEach((c) => c.classList.remove('on')); });
