@@ -47,11 +47,6 @@ p { text-wrap: pretty; }
 .about-text { grid-column: 1; grid-row: 2; }
 .about-text p { color: #3b3a36; }
 .portrait { grid-column: 3; grid-row: 2; justify-self: end; width: 75%; aspect-ratio: 5 / 7; background: var(--ph) center / cover no-repeat; display: grid; place-items: center; color: var(--grey); font-size: 12px; }
-.how { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); }
-.how .lbl { color: var(--grey); margin-bottom: 16px; }
-.how h3 { margin-top: 24px; }
-.how h3 + p { margin-top: 6px; }
-.how p:not(.lbl) { color: #3b3a36; }
 
 /* Clients */
 .clients .st { margin-bottom: 16px; }
@@ -109,7 +104,6 @@ p { text-wrap: pretty; }
   .about .st { grid-row: 2; }
   .portrait { grid-column: 1; grid-row: 1; width: 100%; aspect-ratio: 5 / 6; justify-self: stretch; }
   .about-text { grid-row: 3; }
-  .how { margin-top: 40px; }
   .photo { display: none; }
   main .clients.grid { row-gap: 12px; }
   main .hero.grid { row-gap: 0; }
