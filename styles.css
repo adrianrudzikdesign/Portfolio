@@ -16,7 +16,7 @@
   --font: "Geist", system-ui, sans-serif; --fw: 400; --fw-bold: 600;
   --fs-small: 12px; --fs-body: 16px; --fs-h2: clamp(1.25rem, 2.1vw, 1.625rem); --fs-h1: 60px;
   --lh-h1: 1; --lh-head: 1.05; --lh-body: 1.25; --lh-small: 1.36;
-  --ls-head: -.02em; --ls-body: -.01em; --ls-label: .05em;
+  --ls-head: -.02em; --ls-body: -.01em;
   /* space scale (the reference's 4/10/14/20/30/40 rhythm) */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 10px; --sp-4: 14px; --sp-5: 20px; --sp-6: 30px; --sp-7: 40px; --sp-8: 80px;
   --sp-section: clamp(88px, 11vw, 132px); --sp-hero: clamp(64px, 10vw, 132px);
@@ -104,12 +104,17 @@ p { text-wrap: pretty; }
 .contact h2 { text-wrap: balance; }
 .contact p { margin: var(--sp-3) auto 0; max-width: 40ch; color: var(--grey); }
 .contact .actions { justify-content: center; margin-top: var(--sp-5); }
-.footer { grid-template-columns: repeat(4, 1fr); padding-top: 120px; padding-bottom: 96px; }
-.footer .rule2 { grid-column: 1 / -1; border-top: var(--rule); margin-bottom: var(--sp-5); }
-.footer span { display: block; color: var(--grey); font-size: var(--fs-body); letter-spacing: var(--ls-label); text-transform: uppercase; }
+.footer { padding-top: var(--sp-section); padding-bottom: var(--sp-8); row-gap: var(--sp-7); }
+.footer .rule2 { grid-column: 1 / -1; border-top: var(--rule); margin-bottom: calc(var(--sp-5) - var(--sp-7)); }
+/* column titles share the h3 style used in Services / Ways to work */
+.footer span { display: block; font-weight: var(--fw-bold); margin-bottom: var(--sp-5); }
 .footer a { display: block; }
+.footer a + a { margin-top: var(--sp-1); }
 .footer p { line-height: var(--lh-body); }
-.footer .legal { grid-column: 4; margin-top: var(--sp-6); color: var(--grey); }
+/* top-align with the column titles: logo is 28px, title line is 20px, so overhang 4px */
+.footer .brand { align-self: start; margin-top: calc(-1 * var(--sp-1)); }
+.footer .based { grid-column: 2; }
+.footer .legal { grid-column: 1; grid-row: 3; color: var(--grey); font-size: var(--fs-small); line-height: var(--lh-small); }
 
 .menu { display: none; }
 @media (max-width: 1199px) { :root { --fs-h1: 50px; } }
@@ -130,7 +135,8 @@ p { text-wrap: pretty; }
   .st { grid-column: 1; max-width: none; margin-bottom: 0; font-size: 1.25rem; line-height: 1.1; }
   .about.grid { row-gap: var(--sp-5); }
   .about .st { grid-row: 2; }
-  .portrait { grid-column: 1; grid-row: 1; width: 100%; aspect-ratio: 5 / 6; justify-self: stretch; }
+  .portrait { grid-column: 1; grid-row: 1; width: min(100%, 360px); aspect-ratio: 5 / 6; justify-self: start; }
+  .about-text { max-width: 60ch; }
   .about-text { grid-row: 3; }
   .photo { display: none; }
   main .clients.grid { row-gap: var(--sp-3); }
@@ -143,10 +149,20 @@ p { text-wrap: pretty; }
   .collage { margin-top: 56px; }
   .contact { padding-top: 96px; padding-inline: var(--pad); }
   .contact .actions { flex-direction: column; gap: var(--sp-4); }
-  .footer { grid-template-columns: 1fr 1fr; padding-top: 64px; padding-bottom: 48px; row-gap: var(--sp-6); }
+  .footer { grid-template-columns: 1fr 1fr; padding-bottom: var(--sp-7); row-gap: var(--sp-7); }
+  .footer .based { grid-column: 1 / -1; }
   .footer .rule2, .footer > p:first-of-type { grid-column: 1 / -1; }
   .footer .rule2 { margin-bottom: 0; }
   .footer a { padding-block: 3px; }
-  .footer .legal { grid-column: 1 / -1; margin-top: 0; }
+  .footer .legal { grid-column: 1 / -1; grid-row: auto; }
+}
+/* narrow columns wrap list items, so give them room to read as separate items */
+@media (max-width: 900px) { .pricing .col li + li { margin-top: var(--sp-3); } }
+/* phones: a client name must not wrap inside a half-width column */
+@media (max-width: 480px) { .clients-list { column-count: 1; } }
+/* tablet: the three-column lists still fit, so keep them */
+@media (min-width: 640px) and (max-width: 900px) {
+  .services.grid, .pricing.grid { grid-template-columns: repeat(3, 1fr); }
+  .services .st, .pricing .st { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot::before { transition: none; } }
