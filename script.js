@@ -22,6 +22,16 @@ document.querySelectorAll('.client').forEach((el) => {
 document.querySelector('.clients-list').addEventListener('mouseleave', () => { photo.classList.remove('on'); document.querySelectorAll('.client.on').forEach((c) => c.classList.remove('on')); });
 
 // Mobile menu: toggles the section links under the header
-const top = document.querySelector('.top'), menu = document.querySelector('.menu');
-menu.addEventListener('click', () => menu.setAttribute('aria-expanded', top.classList.toggle('open')));
-top.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => { top.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }));
+const bar = document.querySelector('.top'), menu = document.querySelector('.menu');
+menu.addEventListener('click', () => menu.setAttribute('aria-expanded', bar.classList.toggle('open')));
+bar.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => { bar.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }));
+
+// Preloader: unlock scroll and remember it played once this session
+const pre = document.querySelector('.pre');
+const donePre = () => { document.documentElement.classList.remove('pl-lock'); try { sessionStorage.pre = 1; } catch (e) {} };
+pre.addEventListener('animationend', (e) => { if (e.animationName === 'pre-out') donePre(); });
+setTimeout(donePre, 3000); // safety net if the animation never fires
+
+// Lab: reveal each shot once as it scrolls into view
+const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+document.querySelectorAll('.shot').forEach((el) => io.observe(el));

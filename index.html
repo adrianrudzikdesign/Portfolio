@@ -8,9 +8,11 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>(function(d){d.classList.add("js");try{if(!sessionStorage.pre&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("pl","pl-lock")}catch(e){}})(document.documentElement)</script>
 <script src="script.js" defer></script>
 </head>
 <body>
+<div class="pre" aria-hidden="true"><img src="assets/logo.svg" alt="" width="80" height="78"></div>
 
 <header class="top grid">
   <p class="brand"><img src="assets/logo.svg" alt="" width="28" height="28"><a href="#home">Adrian Rudzik</a></p>
@@ -20,10 +22,15 @@
 </header>
 
 <main>
-  <section class="hero grid" id="home">
-    <h1>Design that<br>earns its place.</h1>
-    <p>Product and AI design for startups and growing companies. Fifteen years of turning ambiguous problems into products people use.</p>
-    <div class="actions"><a class="btn" href="mailto:adrianrudzik@gmail.com?subject=New%20project">Start a project</a><span class="g">Available for new projects</span></div>
+  <section class="hero" id="home">
+    <div class="hero-top grid">
+      <h1>Design that<br>earns its place.</h1>
+      <div class="hero-copy">
+        <p>Product and AI design for startups and growing companies. Fifteen years of turning ambiguous problems into products people use.</p>
+        <div class="actions"><a class="btn" href="mailto:adrianrudzik@gmail.com?subject=New%20project">Start a project</a><span class="avail">Available for new projects</span></div>
+      </div>
+    </div>
+    <div class="hero-video">Video</div>
   </section>
 
   <section class="about grid" id="about">
@@ -45,14 +52,14 @@
   </section>
 
   <section class="clients grid" id="clients">
-    <p class="st">Selected clients.</p>
+    <p class="st">Selected clients</p>
     <p class="g note">Case studies available on request.</p>
     <ul class="clients-list"><li><span class="client" data-img="assets/clients/snowflake.jpg">Snowflake</span></li><li><span class="client" data-img="assets/clients/skanska.jpg">Skanska</span></li><li><span class="client" data-img="assets/clients/text.jpg">Text</span></li><li><span class="client" data-img="assets/clients/repa.jpg">REPA</span></li><li><span class="client" data-img="assets/clients/applica.jpg">Applica</span></li><li><span class="client" data-img="assets/clients/infakt.jpg">inFakt</span></li><li><span class="client" data-img="assets/clients/totalbet.jpg">Totalbet</span></li><li><span class="client" data-img="assets/clients/comperia.jpg">Comperia</span></li><li><span class="client" data-img="assets/clients/sonarhome.jpg">Sonarhome</span></li><li><span class="client" data-img="assets/clients/ingrifo.jpg">Ingrifo</span></li><li><span class="client" data-img="assets/clients/agnieszka-lewandowska.jpg">Agnieszka Lewandowska</span></li></ul>
     <div class="photo" id="photo" role="img" aria-label="Project photo">Project photo on hover</div>
   </section>
 
   <section class="pricing grid" id="ways">
-    <p class="st">Ways to work together. Every engagement starts with a scope. Here is what it can include.</p>
+    <p class="st">Ways to work together: every engagement starts with a scope</p>
     <div class="col"><h3>Custom project</h3><p class="sub">From a single landing page to a full MVP.</p><ul><li>Clickable prototype of the key flows</li><li>Final UI for every screen and state</li><li>Component library built for the project</li><li>Developer-ready files with specs and annotations</li><li>A website built and live on your domain</li><li>UX audit with a prioritised list of what to fix</li><li>Research findings from interviews and usability tests</li></ul></div>
     <div class="col"><h3>Design Partner</h3><p class="sub">Ongoing design, close to your business.</p><ul><li>New features designed end to end, from flow to final UI</li><li>Iterations on the live product, based on data and feedback</li><li>Prototypes for user tests and stakeholder reviews</li><li>Design system updates as the product grows</li><li>Landing pages and launch assets</li><li>Handoff and design QA on everything that ships</li></ul></div>
     <div class="col"><h3>Fractional Design Lead</h3><p class="sub">Design leadership without a full-time hire.</p><ul><li>Design strategy and roadmap tied to product goals</li><li>Design process, rituals and review standards for your team</li><li>Design system ownership: audit, rules and roadmap</li><li>Design reviews and mentoring for your designers</li><li>Workshops and discovery with your stakeholders</li><li>Hiring support: role definition, portfolio reviews, interviews</li></ul></div>
@@ -77,7 +84,7 @@
 <footer class="footer grid">
   <div class="rule2"></div>
   <p class="brand"><img src="assets/logo.svg" alt="" width="28" height="28">Adrian Rudzik</p>
-  <p><span>General inquiries</span><a href="mailto:adrianrudzik@gmail.com">e-mail</a></p>
+  <p><span>General inquiries</span><a href="mailto:adrianrudzik@gmail.com">Email</a></p>
   <p><span>Follow</span><a href="https://www.linkedin.com/in/adrianrudzik/">LinkedIn</a><a href="https://adrianrudzik.substack.com/">Substack</a><a href="https://www.threads.com/@adrianrudzik">Threads</a></p>
   <p class="based">Based in Warsaw, working with teams worldwide</p>
   <p class="legal">Design that earns its place.<br>&copy; 2026 Adrian Rudzik. Designed and built by me.</p>
