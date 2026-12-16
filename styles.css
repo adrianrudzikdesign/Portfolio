@@ -39,8 +39,8 @@ section { padding-top: var(--sp-section); }
 
 /* Top bar */
 .top { position: sticky; top: 0; z-index: 20; background: var(--bg); padding-block: var(--sp-4); align-items: center; }
-.top nav { grid-column: 3; display: flex; gap: var(--sp-5); }
-@media (min-width: 901px) { .top nav > a:last-of-type { margin-left: auto; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } }
+.top nav { grid-column: 3; display: flex; gap: var(--sp-5); white-space: nowrap; }
+@media (min-width: 1400px) { .top nav > a:last-of-type { margin-left: auto; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } }
 .brand { display: flex; gap: var(--sp-3); align-items: center; }
 .top .brand a:hover { text-decoration: none; }
 .brand img { width: 28px; height: 28px; flex: none; }
@@ -133,15 +133,9 @@ p { text-wrap: pretty; }
 
 .menu, .more, .m-tag { display: none; }
 @media (max-width: 1199px) { :root { --fs-h1: 50px; } }
-@media (max-width: 900px) {
-  :root { --fs-h1: 40px; --gap: var(--sp-4); }
-    .grid { grid-template-columns: 1fr; row-gap: var(--sp-3); }
-  main .grid { row-gap: var(--sp-7); }
-  /* logo spans the name + tagline rows so it centres on the two lines; .brand dissolves so its children join the header grid */
-  .top { grid-template-columns: 28px 1fr auto; column-gap: var(--sp-3); row-gap: 0; padding-block: var(--sp-3); }
-  .top .brand { display: contents; }
-  .top .brand img { grid-row: 1; align-self: center; }
-  .top .tag { grid-column: 2; grid-row: 2; display: none; } /* the tagline lives in the open menu (.m-tag) */
+/* menu mode: below 1400px the six links no longer fit the third column, so they collapse into the full-screen menu (also used on phones) */
+@media (max-width: 1399px) {
+  .top .tag { display: none; } /* the tagline lives in the open menu (.m-tag) */
   .menu { display: block; grid-column: 3; grid-row: 1; justify-self: end; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 12px 0 12px var(--sp-4); margin-block: -12px; }
   /* full-screen menu: dark panel under the header row, big section links centred, small links below */
   .top .brand img, .top .brand a, .top > .menu { position: relative; z-index: 1; transition: color 150ms; }
@@ -158,6 +152,16 @@ p { text-wrap: pretty; }
   .top nav .more { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-7); }
   .top.open nav { display: flex; opacity: 1; }
   @starting-style { .top.open nav { opacity: 0; } }
+}
+@media (max-width: 900px) {
+  :root { --fs-h1: 40px; --gap: var(--sp-4); }
+    .grid { grid-template-columns: 1fr; row-gap: var(--sp-3); }
+  main .grid { row-gap: var(--sp-7); }
+  /* logo spans the name + tagline rows so it centres on the two lines; .brand dissolves so its children join the header grid */
+  .top { grid-template-columns: 28px 1fr auto; column-gap: var(--sp-3); row-gap: 0; padding-block: var(--sp-3); }
+  .top .brand { display: contents; }
+  .top .brand img { grid-row: 1; align-self: center; }
+  .top .tag { grid-column: 2; grid-row: 2; }
   
   .hero-copy, .about-text, .clients-list, .footer .legal { grid-column: 1; grid-row: auto; }
   .hero h1 { grid-column: 1; }
