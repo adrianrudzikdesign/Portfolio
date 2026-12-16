@@ -41,9 +41,7 @@ section { padding-top: var(--sp-section); }
 .top nav { grid-column: 3; display: flex; gap: var(--sp-5); }
 .brand { display: flex; gap: var(--sp-3); align-items: center; }
 .brand img { width: 28px; height: 28px; flex: none; }
-/* one-line bar: name + tagline and Contact + status sit side by side */
-.brand br { display: none; }
-.brand .g { margin-left: var(--sp-5); }
+.top .tag { grid-column: 2; }
 
 /* Hero */
 .hero { padding-top: var(--sp-hero); }
@@ -120,10 +118,9 @@ p { text-wrap: pretty; }
     .grid { grid-template-columns: 1fr; row-gap: var(--sp-3); }
   main .grid { row-gap: var(--sp-7); }
   .top { grid-template-columns: 1fr auto; row-gap: 0; padding-block: var(--sp-3); }
-  .brand br { display: inline; }
-  .brand .g { margin-left: 0; }
+  .top .tag { grid-column: 1; grid-row: 2; padding-left: calc(28px + var(--sp-3)); }
   .menu { display: block; justify-self: end; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 10px 0 10px var(--sp-4); margin-block: -10px; }
-  .top nav { grid-column: 1 / -1; grid-row: 2; display: none; flex-direction: column; align-items: flex-start; gap: 0; padding: var(--sp-3) 0 4px; }
+  .top nav { grid-column: 1 / -1; grid-row: 3; display: none; flex-direction: column; align-items: flex-start; gap: 0; padding: var(--sp-3) 0 4px; }
   .top nav a { padding: 10px 0; }
   .top.open nav { display: flex; }
   
