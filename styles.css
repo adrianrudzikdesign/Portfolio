@@ -14,7 +14,7 @@
   --r: 5px;
   /* font */
   --font: "Geist", system-ui, sans-serif; --fw: 400; --fw-bold: 600;
-  --fs-small: 12px; --fs-body: 14px; --fs-h2: clamp(1.25rem, 2.1vw, 1.625rem); --fs-h1: 60px;
+  --fs-small: 12px; --fs-body: 16px; --fs-h2: clamp(1.25rem, 2.1vw, 1.625rem); --fs-h1: 60px;
   --lh-h1: 1; --lh-head: 1.05; --lh-body: 1.25; --lh-small: 1.36;
   --ls-head: -.02em; --ls-body: -.01em; --ls-label: .05em;
   /* space scale (the reference's 4/10/14/20/30/40 rhythm) */
@@ -64,11 +64,14 @@ p { text-wrap: pretty; }
 .col p { color: var(--grey); }
 .col ul { margin-top: 0; }
 .col li + li { margin-top: var(--sp-1); }
-.pricing .col li + li { margin-top: var(--sp-3); }
 .col .sub + ul { margin-top: var(--sp-5); }
 .col .sub { color: var(--text); }
 .about-text p + p { margin-top: var(--sp-5); }
 .about-text .rec { margin-top: var(--sp-5); color: var(--grey); }
+/* desktop: the two "Looking for…" blocks hang from the bottom edge of the portrait */
+.about-text { display: flex; flex-direction: column; }
+.about-text p:not(.rec) + .rec { margin-top: auto; padding-top: var(--sp-5); }
+.about-text .rec + .rec { margin-top: var(--sp-7); }
 .rec .links { display: block; margin-top: var(--sp-3); color: var(--text); }
 .rec .dot { margin-inline: var(--sp-4); color: var(--grey); }
 .about .st { grid-row: 1; grid-column: 1 / -1; }
