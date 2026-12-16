@@ -26,9 +26,9 @@ const bar = document.querySelector('.top'), menu = document.querySelector('.menu
 menu.addEventListener('click', () => menu.setAttribute('aria-expanded', bar.classList.toggle('open')));
 bar.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => { bar.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }));
 
-// Preloader: unlock scroll and remember it played once this session
+// Preloader: remember it played once this session (scroll is never locked)
 const pre = document.querySelector('.pre');
-const donePre = () => { document.documentElement.classList.remove('pl-lock'); try { sessionStorage.pre = 1; } catch (e) {} };
+const donePre = () => { try { sessionStorage.pre = 1; } catch (e) {} };
 pre.addEventListener('animationend', (e) => { if (e.animationName === 'pre-out') donePre(); });
 setTimeout(donePre, 3000); // safety net if the animation never fires
 
