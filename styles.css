@@ -219,6 +219,15 @@ p { text-wrap: pretty; }
   .footer a { padding-block: 4px; }
   .footer .legal { grid-column: 1 / -1; grid-row: auto; }
 }
+/* tablet: same system on a stacked page. Headers and text keep to 8 of 12 columns, Ways rows split the page in halves (6 + 6) */
+@media (min-width: 641px) and (max-width: 900px) {
+  .st, .note, .pricing .st, .pricing .note, .clients-list { max-width: calc(66.667% - var(--gap) / 3); }
+  .row { grid-template-columns: repeat(12, 1fr); }
+  .row .n, .row h3 { grid-column: 1 / span 6; }
+  .row .n { grid-row: 1; }
+  .row h3 { grid-row: 2; margin-bottom: 0; }
+  .row .body { grid-column: 7 / -1; grid-row: 2; }
+}
 /* phones: a client name must not wrap inside a half-width column */
 @media (max-width: 480px) { .clients-list { column-count: 1; } }
 /* tablet: the three big columns still fit, so keep them */
