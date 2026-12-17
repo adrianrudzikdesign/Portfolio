@@ -19,7 +19,7 @@ document.querySelectorAll('.client').forEach((el) => {
   el.addEventListener('mouseenter', show);
   el.addEventListener('focus', show);
 });
-document.querySelector('.clients-list').addEventListener('mouseleave', () => { photo.classList.remove('on'); document.querySelectorAll('.client.on').forEach((c) => c.classList.remove('on')); });
+document.querySelector('.clients-list')?.addEventListener('mouseleave', () => { photo.classList.remove('on'); document.querySelectorAll('.client.on').forEach((c) => c.classList.remove('on')); });
 
 // Mobile menu: toggles the section links under the header
 const bar = document.querySelector('.top'), menu = document.querySelector('.menu');
