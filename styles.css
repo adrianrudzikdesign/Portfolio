@@ -135,7 +135,7 @@ p { text-wrap: pretty; }
 @media (hover: hover) { .shot:hover::before { transform: scale(1.03); } }
 
 /* Contact + footer */
-.contact { text-align: center; padding: 164px var(--pad) 0; }
+.contact { text-align: center; padding: 240px var(--pad) 0; }
 /* text stays inside the middle big column */
 .contact > * { width: calc((100% - 2 * var(--gap)) / 3); margin-inline: auto; }
 .contact > h2 { width: calc((100% - var(--gap)) / 2); }
@@ -213,7 +213,7 @@ p { text-wrap: pretty; }
   .see { margin-top: 0; }
   main .lab .grid { row-gap: var(--sp-4); }
   .collage { margin-top: 56px; }
-  .contact { padding-top: 96px; }
+  .contact { padding-top: 140px; }
   .contact > *, .contact > h2 { width: auto; }
   .contact .actions { flex-direction: column; gap: var(--sp-4); }
   .footer { grid-template-columns: 1fr 1fr; padding-bottom: var(--sp-7); row-gap: var(--sp-1); }
