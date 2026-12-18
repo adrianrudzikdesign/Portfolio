@@ -28,12 +28,6 @@ menu.addEventListener('click', () => setOpen(!bar.classList.contains('open')));
 bar.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 
-// Preloader: remember it played once this session (scroll is never locked)
-const pre = document.querySelector('.pre');
-const donePre = () => { try { sessionStorage.pre = 1; } catch (e) {} };
-pre.addEventListener('animationend', (e) => { if (e.animationName === 'pre-out') donePre(); });
-setTimeout(donePre, 3000); // safety net if the animation never fires
-
 // Lab: reveal each shot once as it scrolls into view
 const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
 document.querySelectorAll('.shot').forEach((el) => io.observe(el));

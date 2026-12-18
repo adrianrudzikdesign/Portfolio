@@ -1,34 +1,88 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adrian Rudzik — Ver A / Ver B</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrian Rudzik</title>
+<meta name="description" content="Design that earns its place.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<style>
-html,body{margin:0;height:100%;background:#fff;font:14px/1 system-ui,sans-serif}
-body{display:flex;flex-direction:column}
-.tabs{display:flex;gap:4px;padding:6px;border-bottom:1px solid #ddd;background:#fafafa}
-.tabs button{font:inherit;padding:8px 16px;border:0;border-radius:6px;background:none;cursor:pointer;color:#555}
-.tabs button[aria-selected=true]{background:#111;color:#fff}
-iframe{flex:1;border:0;width:100%;display:none}
-iframe.on{display:block}
-</style>
+<link rel="preload" href="assets/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="script.js" defer></script>
 </head>
 <body>
-<div class="tabs" role="tablist">
-  <button role="tab" aria-selected="true" data-t="a">Ver A</button>
-  <button role="tab" aria-selected="false" data-t="b">Ver B</button>
-</div>
-<iframe id="a" class="on" src="page.html" title="Ver A"></iframe>
-<iframe id="b" title="Ver B"></iframe>
-<script>
-document.querySelectorAll('[data-t]').forEach(btn=>btn.onclick=()=>{
-  const t=btn.dataset.t;
-  document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===btn));
-  for(const id of['a','b']){const f=document.getElementById(id);f.classList.toggle('on',id===t);
-    if(id===t&&!f.src)f.src=id==='b'?'page-b.html':'page.html';} // Ver B loads on first open
-});
-</script>
+
+<header class="top grid">
+  <p class="brand"><a class="logo" href="index.html#home"><img src="assets/logo.svg" alt="" width="28" height="28"><span>Adrian Rudzik</span></a></p>
+  <p class="tag g">Product &amp; AI builder</p>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Sections"><p class="m-tag" aria-hidden="true">Product &amp; AI builder</p><a href="#about">About</a><a href="services.html">Services</a><a href="#lab">Lab</a><a href="#contact">Contact</a><div class="more"><a href="mailto:adrianrudzik@gmail.com">Email</a><a href="https://www.linkedin.com/in/adrianrudzik/">LinkedIn</a><a href="https://adrianrudzik.substack.com/">Substack</a><a href="https://www.threads.com/@adrianrudzik">Threads</a></div></nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-top grid">
+      <h1>Design that<br>earns its place.</h1>
+      <div class="hero-copy">
+        <p>Product and AI design for startups and growing companies. Fifteen years of turning ambiguous problems into products people use.</p>
+      </div>
+    </div>
+    <div class="hero-video">Video</div>
+  </section>
+
+  <section class="about grid" id="about">
+    <p class="st">I'm <a href="#about">Adrian Rudzik</a>, a product &amp; AI builder based in Warsaw, working with teams worldwide.</p>
+    <div class="about-text col">
+      <p>Fifteen years partnering with startups, scale-ups and global enterprises. Turning ambiguous problems into precise, production-ready products. Grounded in research. Resolved through craft.</p>
+      <p>I work independently and inside teams, wherever a senior design perspective is needed most. Not to execute a brief. To sit at the table where the brief is written.</p>
+      <p class="rec">Looking for something to read?<span class="links"><a class="ul" href="https://adrianrudzik.substack.com/">Substack</a></span></p>
+      <p class="rec">Looking for a full-time designer?<span class="links"><a class="ul" href="assets/Adrian-Rudzik-CV.pdf" download>Download CV</a><span class="dot" aria-hidden="true">·</span><a class="ul" href="https://www.linkedin.com/in/adrianrudzik/">LinkedIn</a></span></p>
+    </div>
+    <div class="portrait" role="img" aria-label="Portrait of Adrian Rudzik">Portrait</div>
+  </section>
+
+  <section class="clients grid" id="clients">
+    <p class="st">Selected clients</p>
+    <p class="g note">Case studies available on request.</p>
+    <ul class="clients-list wide"><li><span class="client" data-img="assets/clients/snowflake.jpg">Snowflake</span></li><li><span class="client" data-img="assets/clients/skanska.jpg">Skanska</span></li><li><span class="client" data-img="assets/clients/text.jpg">Text</span></li><li><span class="client" data-img="assets/clients/repa.jpg">REPA</span></li><li><span class="client" data-img="assets/clients/applica.jpg">Applica</span></li><li><span class="client" data-img="assets/clients/infakt.jpg">inFakt</span></li><li><span class="client" data-img="assets/clients/totalbet.jpg">Totalbet</span></li><li><span class="client" data-img="assets/clients/comperia.jpg">Comperia</span></li><li><span class="client" data-img="assets/clients/sonarhome.jpg">Sonarhome</span></li><li><span class="client" data-img="assets/clients/ingrifo.jpg">Ingrifo</span></li><li><span class="client" data-img="assets/clients/agnieszka-lewandowska.jpg">Agnieszka Lewandowska</span></li></ul>
+    <div class="photo" id="photo" role="img" aria-label="Project photo">Project photo on hover</div>
+  </section>
+
+  <section class="pricing" id="services">
+    <p class="st">Start where it makes sense.</p>
+    <p class="g note">Product and AI design for startups and growing companies. Most clients begin with an audit. Some go straight to a project.</p>
+    <div class="rows">
+      <div class="row"><span class="n" aria-hidden="true">01</span><h3>Audit or workshops</h3><div class="body"><p class="lead">Clarity before commitment. A report on what holds your site or product back, the fixes in order of what they are worth, and a call to walk through it. Or a workshop with your team, to find the real problem first. One fixed price, agreed up front.</p><a class="ul" href="services.html#audit">Read more</a></div></div>
+      <div class="row"><span class="n" aria-hidden="true">02</span><h3>Project</h3><div class="body"><p class="lead">A project starts with a goal, not a list of tasks. A brand, a website or a product. You and I agree the scope, timeline and payment model up front: fixed price or time and materials.</p><a class="ul" href="services.html#project">Read more</a></div></div>
+      <div class="row"><span class="n" aria-hidden="true">03</span><h3>Design Partner</h3><div class="body"><p class="lead">Design that stays with your product, not a handoff. New features, iterations and design leadership, close to your business, without a full-time hire. A monthly plan you can cancel anytime.</p><a class="ul" href="services.html#partner">Read more</a></div></div>
+      <div class="row"><span class="n" aria-hidden="true">04</span><h3>For agencies</h3><div class="body"><p class="lead">Need a senior product / AI designer on a client project? I work under your name, inside your process, and your client sees one team.</p><a class="ul" href="services.html#agencies">Read more</a></div></div>
+    </div>
+  </section>
+
+  <section class="lab" id="lab">
+    <div class="grid">
+      <p class="st">Shots, experiments and work in progress. Not everything here ships.</p>
+      <p class="see"><a class="ul" href="#lab">See all shots</a></p>
+    </div>
+    <div class="collage"><div class="shot" style="--img:url(assets/lab/1.jpg);--n:'Shot 1';--cs:3;--cn:2;--t:14.1%;--ar:60/84"></div><div class="shot" style="--img:url(assets/lab/2.jpg);--n:'Shot 2';--cs:7;--cn:6;--t:0;--ar:244/159"></div><div class="shot" style="--img:url(assets/lab/3.jpg);--n:'Shot 3';--cs:2;--cn:10;--t:31.8%;--ar:424/244"></div><div class="shot" style="--img:url(assets/lab/4.jpg);--n:'Shot 4';--cs:1;--cn:5;--t:63.5%;--ar:189/164"></div><div class="shot" style="--img:url(assets/lab/5.jpg);--n:'Shot 5';--cs:10;--cn:3;--t:69.5%;--ar:94/124"></div><div class="shot" style="--img:url(assets/lab/6.jpg);--n:'Shot 6';--cs:4;--cn:2;--t:89.4%;--ar:60/72"></div></div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Have a product that needs to earn its place?</h2>
+    <p>Tell me about the problem. I'll reply within two working days.</p>
+    <div class="actions"><a class="btn" href="mailto:adrianrudzik@gmail.com?subject=New%20project">Start a project</a></div>
+  </section>
+</main>
+
+<footer class="footer grid">
+  <p class="g"><span>Adrian Rudzik</span>Product &amp; AI builder</p>
+  <p><span>General inquiries</span><a href="mailto:adrianrudzik@gmail.com">adrianrudzik@gmail.com</a></p>
+  <p><span>Follow</span><a href="https://www.linkedin.com/in/adrianrudzik/">LinkedIn</a><a href="https://adrianrudzik.substack.com/">Substack</a><a href="https://www.threads.com/@adrianrudzik">Threads</a></p>
+  <p class="legal">Design that earns its place.</p>
+  <p class="legal">Based in Warsaw, working with teams worldwide</p>
+  <p class="legal">&copy; 2026 Adrian Rudzik. Designed and built by me.</p>
+</footer>
+<img class="foot-art" src="assets/footer.jpg" alt="" width="1792" height="768" loading="lazy">
 </body>
 </html>
