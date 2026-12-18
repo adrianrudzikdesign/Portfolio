@@ -152,6 +152,8 @@ p { text-wrap: pretty; }
 .footer a { display: block; }
 .footer a + a { margin-top: var(--sp-5); }
 .footer p { line-height: var(--lh-body); }
+.footer .follow a { display: inline; margin-top: 0; }
+.footer .dot { display: inline; margin: 0 var(--sp-4); font-weight: inherit; color: var(--grey); }
 .footer > p { grid-column: span 4; }
 .foot-art { display: block; width: 100%; height: auto; margin-top: -12%; mask-image: linear-gradient(to bottom, transparent, #000 45%); }
 .footer .legal { color: var(--grey); font-size: 14px; line-height: var(--lh-small); }
@@ -217,11 +219,16 @@ p { text-wrap: pretty; }
   .contact > *, .contact > h2 { width: auto; }
   .contact .actions { flex-direction: column; gap: var(--sp-4); }
   .footer { grid-template-columns: 1fr 1fr; padding-bottom: var(--sp-7); row-gap: var(--sp-1); }
-  .footer > p:first-of-type, .footer .legal { grid-column: 1 / -1; }
+  .footer > p { grid-column: 1 / -1; } /* name, inquiries, follow and legal stack */
   .footer > p:not(.legal) { margin-bottom: calc(var(--sp-7) - var(--sp-1)); }
   .footer a { padding-block: 4px; }
   .footer a + a { margin-top: 0; }
 }
+/* phones: crop the painting to the robin on its branch (right edge) */
+@media (max-width: 640px) { .foot-art { aspect-ratio: 4 / 5; object-fit: cover; object-position: 100% 100%; margin-top: -40%; }
+  .hero { min-height: 0; }
+  .portrait { width: 100%; }
+  .hero-video { flex: none; min-height: 0; aspect-ratio: 4 / 3; } }
 /* tablet: same system on a stacked page. Headers and text keep to 8 of 12 columns, Ways rows split the page in halves (6 + 6) */
 @media (min-width: 641px) and (max-width: 900px) {
   :root { --gap: var(--sp-6); } /* same 32px gutters as desktop; phones keep 16px */
