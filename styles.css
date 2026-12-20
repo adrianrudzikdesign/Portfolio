@@ -14,7 +14,7 @@
   --r: 5px;
   /* font */
   --font: "Geist", system-ui, sans-serif; --fw: 400; --fw-bold: 600;
-  --fs-small: 12px; --fs-body: 16px; --fs-h2: clamp(1.25rem, 2.1vw, 1.625rem); --fs-h1: 60px;
+  --fs-small: 12px; --fs-body: 14px; --fs-h2: clamp(1.25rem, 2.1vw, 1.625rem); --fs-h1: 60px;
   --lh-h1: 1; --lh-head: 1.05; --lh-body: 1.25; --lh-small: 1.36;
   --ls-head: -.02em; --ls-body: -.01em;
   /* space scale (the reference's 4/10/14/20/30/40 rhythm) */
@@ -60,7 +60,7 @@ section { padding-top: var(--sp-section); }
 @media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--btn-hover); color: var(--btn-hover-text); } }
 
 /* Statement: big text that opens each section */
-.st { text-wrap: balance; grid-column: 1 / span 6; margin-bottom: var(--sp-8); font-size: var(--fs-h2); font-weight: var(--fw); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
+.st { text-wrap: balance; grid-column: 1 / span 6; margin-bottom: var(--sp-8); font-size: 26px; font-weight: var(--fw); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
 
 
 /* Column blocks */
