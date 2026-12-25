@@ -208,7 +208,7 @@ p { text-wrap: pretty; }
   .st { grid-column: 1; max-width: none; margin-bottom: 0; }
   .about.grid { row-gap: var(--sp-5); }
   .about .st { grid-row: 1; margin-bottom: 0; }
-  .portrait { grid-column: 1; grid-row: 3; width: min(100%, 360px); aspect-ratio: 5 / 6; justify-self: start; margin-top: var(--sp-2); }
+  .portrait { grid-column: 1; grid-row: 3; width: min(100%, 360px); aspect-ratio: 5 / 6; justify-self: start; margin-top: var(--sp-5); } /* + 20px row gap = 40px (--sp-7) under the links */
   .about-text { max-width: 60ch; grid-row: 2; }
   .photo { display: none; }
   main .clients.grid { row-gap: var(--sp-3); }
@@ -219,7 +219,6 @@ p { text-wrap: pretty; }
   .collage { grid-template-columns: repeat(2, 1fr); gap: var(--sp-3); }
   .shot { grid-column: auto; }
   .contact > * { width: auto; }
-  .contact .actions { flex-direction: column; gap: var(--sp-4); }
   .footer { grid-template-columns: 1fr 1fr; padding-bottom: var(--sp-7); row-gap: var(--sp-1); }
   .footer > p { grid-column: 1 / -1; } /* name, inquiries, follow and legal stack */
   .footer > p:not(.legal) { margin-bottom: calc(var(--sp-7) - var(--sp-1)); }
@@ -230,7 +229,10 @@ p { text-wrap: pretty; }
 @media (max-width: 640px) { .foot-art { aspect-ratio: 4 / 5; object-fit: cover; object-position: 100% 100%; margin-top: -40%; }
   .hero { min-height: 0; }
   .portrait { width: 100%; }
-  .hero-video { flex: none; min-height: 0; aspect-ratio: 4 / 3; } }
+  .hero-video { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+  .hero-copy br, .about .st br { display: none; } /* Figma mobile: copy wraps freely */
+  .about { padding-top: var(--sp-7); } /* Figma mobile: 60px under the video (20 + 40) */
+  .shot:nth-child(n+9) { display: none; } } /* 2 per row: show 8 so no shot sits alone */
 /* tablet: same system on a stacked page. Headers and text keep to 8 of 12 columns, Ways rows split the page in halves (6 + 6) */
 @media (min-width: 641px) and (max-width: 900px) {
   :root { --gap: var(--sp-6); } /* same 32px gutters as desktop; phones keep 16px */
@@ -240,6 +242,10 @@ p { text-wrap: pretty; }
   .row .n { grid-row: 1; }
   .row h3 { grid-row: 2; margin-bottom: 0; }
   .row .body { grid-column: 7 / -1; grid-row: 2; }
+  .pricing .cta { grid-template-columns: repeat(12, 1fr); }
+  .pricing .cta .st, .pricing .cta .actions { grid-column: 7 / -1; } /* same column as the row descriptions */
+  .collage { grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
+  .shot { grid-column: span 4; } /* 3 per row, like desktop */
 }
 /* phones: a client name must not wrap inside a half-width column */
 @media (min-width: 641px) and (max-width: 900px) { .clients-list.wide { max-width: none; } } /* Ver B: second column at half, like the Ways rows */
