@@ -20,7 +20,7 @@
   --ls-head: -.02em; --ls-body: -.01em;
   /* space scale (the reference's 4/10/14/20/30/40 rhythm) */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 32px; --sp-7: 40px; --sp-8: 80px;
-  --sp-section: clamp(88px, 11vw, 132px); --sp-hero: clamp(64px, 10vw, 80px);
+  --sp-section: clamp(100px, 13vw, 160px); --sp-hero: clamp(64px, 10vw, 80px);
   --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-drawer: cubic-bezier(.32, .72, 0, 1);
   --pad: 20px; --gap: var(--sp-6); --top-h: 60px; /* sticky header height */
 }
@@ -96,7 +96,9 @@ p { text-wrap: pretty; }
 .row .lead { margin-bottom: var(--sp-4); }
 .meta { display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-3); margin-bottom: var(--sp-6); }
 .meta:last-child { margin-bottom: 0; }
-.pricing .cta { margin-top: calc(var(--sp-8) + var(--sp-5)); } /* 100px after the last rule */
+.pricing .cta { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: calc(var(--sp-8) + var(--sp-5)); } /* 100px after the last rule */
+.pricing .cta .st { grid-column: 9 / -1; max-width: none; }
+.pricing .cta .actions { grid-column: 9 / -1; }
 .pricing .cta .st { margin-bottom: 0; }
 .meta dt { color: var(--c-ink-3); } /* Figma label grey */
 .row li + li { margin-top: var(--sp-1); }
@@ -138,18 +140,17 @@ p { text-wrap: pretty; }
 @media (hover: hover) { .shot:hover::before { transform: scale(1.03); } }
 
 /* Contact + footer */
-.contact { text-align: center; padding: 240px var(--pad) 0; }
+.contact { padding: var(--sp-section) var(--pad) 0; } /* same rhythm as every other section */
 /* text stays inside the middle big column */
-.contact > * { width: calc((100% - 2 * var(--gap)) / 3); margin-inline: auto; }
-.contact > h2 { width: calc((100% - var(--gap)) / 2); }
+.contact > * { width: calc((100% - 2 * var(--gap)) / 3); } /* 4 grid columns from the left, like the services CTA */
 .contact h2 { font-size: var(--fs-h2); font-weight: var(--fw); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
 .contact h2 { text-wrap: balance; }
 .contact p { margin-top: var(--sp-3); }
-.contact .actions { justify-content: center; margin-top: var(--sp-5); }
+.contact .actions { margin-top: var(--sp-5); }
 /* sits above the painting, which slides up under the columns (Figma footer: divider 84px down, columns 100px below it) */
-.footer { position: relative; z-index: 1; padding-top: 185px; row-gap: 60px; }
+.footer { position: relative; z-index: 1; padding-top: calc(var(--sp-section) + var(--sp-8)); row-gap: 60px; } /* divider one section-gap below the CTA, columns 80px below the divider */
 /* divider between the contact CTA and the footer; line colour mixed 50% into the page */
-.footer::before { content: ""; position: absolute; top: 84px; left: var(--pad); right: var(--pad); border-top: 1px solid color-mix(in srgb, var(--c-line) 50%, var(--bg)); }
+.footer::before { content: ""; position: absolute; top: var(--sp-section); left: var(--pad); right: var(--pad); border-top: 1px solid color-mix(in srgb, var(--c-line) 50%, var(--bg)); }
 /* column titles share the h3 style used in Services / Ways to work */
 .footer span { display: block; color: var(--text); font-weight: var(--fw-bold); margin-bottom: var(--sp-3); }
 .footer a { display: block; }
@@ -197,6 +198,8 @@ p { text-wrap: pretty; }
   .hero-copy { margin-top: var(--sp-5); }
   .btn { height: 44px; padding: 0 20px; }
   .pricing .st, .pricing .note { max-width: none; }
+  .pricing .cta { grid-template-columns: 1fr; }
+  .pricing .cta .st, .pricing .cta .actions { grid-column: 1; }
   .row { grid-template-columns: 1fr; padding-bottom: var(--sp-7); }
   .row .n, .row h3, .row .body { grid-column: 1; grid-row: auto; }
   .row .n { margin-bottom: var(--sp-6); }
@@ -215,8 +218,7 @@ p { text-wrap: pretty; }
   main .lab .grid { row-gap: var(--sp-4); }
   .collage { grid-template-columns: repeat(2, 1fr); gap: var(--sp-3); }
   .shot { grid-column: auto; }
-  .contact { padding-top: 140px; }
-  .contact > *, .contact > h2 { width: auto; }
+  .contact > * { width: auto; }
   .contact .actions { flex-direction: column; gap: var(--sp-4); }
   .footer { grid-template-columns: 1fr 1fr; padding-bottom: var(--sp-7); row-gap: var(--sp-1); }
   .footer > p { grid-column: 1 / -1; } /* name, inquiries, follow and legal stack */
