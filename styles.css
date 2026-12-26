@@ -101,6 +101,8 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .pricing .cta .st { grid-column: 9 / -1; max-width: none; }
 .pricing .cta .actions { grid-column: 9 / -1; }
 .pricing .cta .st { margin-bottom: 0; }
+.pricing .cta .actions { gap: 0; }
+.pricing .cta .dot { margin-inline: var(--sp-4); color: var(--grey); }
 .meta dt { color: var(--c-ink-3); } /* Figma label grey */
 .row ul { list-style: disc; padding-left: 1.1em; line-height: 1.5; } /* same line rhythm as .meta, with bullets */
 .row li + li { margin-top: var(--sp-1); }
