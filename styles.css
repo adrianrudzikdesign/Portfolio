@@ -33,7 +33,7 @@ a, a.g { color: var(--text); text-decoration: none; }
 ul { list-style: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .ul { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color .2s; }
-a:not(.btn):hover, .client:hover, .client.on { text-decoration: underline; text-decoration-color: var(--c-brand); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:not(.btn):hover { text-decoration: underline; text-decoration-color: var(--c-brand); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .g { color: var(--grey); }
 
 /* 12-column grid shared by every block; 3 big columns = groups of 4 (cols 1-4, 5-8, 9-12) */
@@ -94,7 +94,7 @@ p { text-wrap: pretty; }
 .row h3 { grid-column: 1 / span 4; grid-row: 2; margin: 0; font-size: var(--fs-h2); font-weight: var(--fw); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
 .row .body { grid-column: 9 / -1; grid-row: 2; }
 .row .lead { margin-bottom: var(--sp-4); }
-.meta { display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-3); margin-bottom: var(--sp-6); }
+.meta { display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-3); row-gap: var(--sp-1); line-height: 1.5; margin-bottom: var(--sp-6); } /* same rhythm as .clients-list */
 .meta:last-child { margin-bottom: 0; }
 .pricing .cta { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: calc(var(--sp-8) + var(--sp-5)); } /* 100px after the last rule */
 .pricing .cta .st { grid-column: 9 / -1; max-width: none; }
@@ -113,14 +113,8 @@ p { text-wrap: pretty; }
 .clients-list { grid-column: 1 / span 4; grid-row: 3; column-count: 2; column-gap: var(--gap); color: var(--text); line-height: 1.5; }
 .clients-list li { break-inside: avoid; padding-bottom: var(--sp-1); } /* padding, not li+li margin: keeps column tops aligned */
 @media (min-width: 901px) { .clients-list.wide { grid-column: 1 / -1; column-count: 3; } } /* 3 columns, each starts with a 4-col block like the footer */
-.photo { position: fixed; z-index: 10; left: 0; top: 0; width: 260px; aspect-ratio: 10 / 11; pointer-events: none; background: var(--ph) center / cover no-repeat; display: grid; place-items: center; font-size: var(--fs-small); color: var(--grey); opacity: 0; transition: opacity .15s; }
-.photo { transform: scale(.97); transform-origin: left center; transition: opacity .1s, transform .1s var(--ease-out); }
-.photo.on { opacity: 1; transform: none; transition-duration: .15s; }
-.photo.has { color: transparent; }
-.client { cursor: pointer; transition: color .15s; }
-.client.on, .client:hover, .client:focus-visible { color: var(--text); }
 
-.legal, .hero-video, .photo, .shot::after { letter-spacing: 0; }
+.legal, .hero-video, .shot::after { letter-spacing: 0; }
 
 /* Lab: scattered shots, edge to edge */
 .lab .st { grid-row: 1; margin-bottom: 0; }
@@ -200,22 +194,27 @@ p { text-wrap: pretty; }
   .pricing .st, .pricing .note { max-width: none; }
   .pricing .cta { grid-template-columns: 1fr; }
   .pricing .cta .st, .pricing .cta .actions { grid-column: 1; }
-  .row { grid-template-columns: 1fr; padding-bottom: var(--sp-7); }
+  .row { grid-template-columns: 1fr; }
   .row .n, .row h3, .row .body { grid-column: 1; grid-row: auto; }
   .row .n { margin-bottom: var(--sp-6); }
   .row h3 { margin-bottom: var(--sp-4); }
-  .rows { margin-top: var(--sp-6); }
   .st { grid-column: 1; max-width: none; margin-bottom: 0; }
   .about.grid { row-gap: var(--sp-5); }
   .about .st { grid-row: 1; margin-bottom: 0; }
   .portrait { grid-column: 1; grid-row: 3; width: min(100%, 360px); aspect-ratio: 5 / 6; justify-self: start; margin-top: var(--sp-5); } /* + 20px row gap = 40px (--sp-7) under the links */
   .about-text { max-width: 60ch; grid-row: 2; }
-  .photo { display: none; }
-  main .clients.grid { row-gap: var(--sp-3); }
+  main .clients.grid { row-gap: 0; } /* title to note is .clients .st margin (8px), same as Services */
+  .clients .note { margin-bottom: var(--sp-7); } /* 40px to the list, as on desktop */
+  /* Figma mobile clients: two columns of 7, long names (11, 12) close column one */
+  .clients-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); grid-auto-flow: column; column-gap: var(--sp-6); }
+  .clients-list li { white-space: nowrap; }
+  .clients-list li:nth-child(n+6):nth-child(-n+10), .clients-list li:nth-child(n+13) { order: 1; }
+  .clients .st, .pricing > .st, .lab .st, .contact h2 { font-size: 26px; } /* section titles keep desktop size */
   main .hero-top.grid { row-gap: 0; }
   .note { margin-bottom: var(--sp-4); }
   .clients-list { grid-row: auto; }
   main .lab .grid { row-gap: var(--sp-4); }
+  .lab .st { max-width: none; text-wrap: wrap; } /* Lab title runs the full width on tablet and phone */
   .collage { grid-template-columns: repeat(2, 1fr); gap: var(--sp-3); }
   .shot { grid-column: auto; }
   .contact > * { width: auto; }
@@ -232,7 +231,11 @@ p { text-wrap: pretty; }
   .hero-video { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
   .hero-copy br, .about .st br { display: none; } /* Figma mobile: copy wraps freely */
   .about { padding-top: var(--sp-7); } /* Figma mobile: 60px under the video (20 + 40) */
-  .shot:nth-child(n+9) { display: none; } } /* 2 per row: show 8 so no shot sits alone */
+  .shot:nth-child(n+9) { display: none; } /* 2 per row: show 8 so no shot sits alone */
+  /* Figma mobile services: number flush with the row top, so 40px from the note */
+  .row { padding-top: 0; }
+  .meta { line-height: var(--lh-body); }
+}
 /* tablet: same system on a stacked page. Headers and text keep to 8 of 12 columns, Ways rows split the page in halves (6 + 6) */
 @media (min-width: 641px) and (max-width: 900px) {
   :root { --gap: var(--sp-6); } /* same 32px gutters as desktop; phones keep 16px */
@@ -249,14 +252,13 @@ p { text-wrap: pretty; }
 }
 /* phones: a client name must not wrap inside a half-width column */
 @media (min-width: 641px) and (max-width: 900px) { .clients-list.wide { max-width: none; } } /* Ver B: second column at half, like the Ways rows */
-@media (max-width: 480px) { .clients-list { column-count: 1; } }
 /* tablet: the three big columns still fit, so keep them */
 @media (min-width: 640px) and (max-width: 900px) {
   .services.grid { grid-template-columns: repeat(12, 1fr); }
   .services .st { grid-column: 1 / -1; }
   .services .col { grid-column: span 4; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot::before { transition: none; } .js .shot::before { clip-path: none; } .btn, .photo { transition-duration: .01ms; } .hero-top > *, .hero-copy > *, .hero-video { animation-name: fade !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot::before { transition: none; } .js .shot::before { clip-path: none; } .btn { transition-duration: .01ms; } .hero-top > *, .hero-copy > *, .hero-video { animation-name: fade !important; } }
 
 /* Hero entrance: staggered rise */
 .hero h1, .hero-copy p, .hero-video { animation: rise 450ms var(--ease-out) var(--d, 0ms) both; }
