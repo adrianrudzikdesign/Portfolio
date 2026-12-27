@@ -2,7 +2,7 @@
 /* ===== Tokens (modelled on 21st-europe.com: Helvetica Neue there, Geist here) ===== */
 :root {
   /* color: raw palette */
-  --c-paper: #f7f7f4; --c-ink: #343434; --c-ink-2: #505050; --c-ink-3: #807c7c; --c-line: #c2c2c2;
+  --c-paper: #f7f7f4; --c-ink: #343434; --c-ink-2: #505050; --c-ink-3: #6b6767; --c-line: #c2c2c2;
   --c-white: #fff; --c-black: #000; --c-brand: #f25a16; /* from logo.svg */
   /* color: roles */
   --bg: var(--c-paper); --text: var(--c-ink); --grey: var(--c-ink-2);
@@ -17,7 +17,7 @@
   --font: "Geist", system-ui, sans-serif; --fw: 400; --fw-bold: 600;
   --fs-small: 12px; --fs-body: 14px; --fs-h2: 26px; --fs-h1: 60px;
   --lh-h1: 1; --lh-head: 1.2; --lh-body: 1.3; --lh-small: 1.36;
-  --ls-head: -.02em; --ls-body: -.01em;
+  --ls-head: -.02em; --ls-body: 0;
   /* space scale (the reference's 4/10/14/20/30/40 rhythm) */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 32px; --sp-7: 40px; --sp-8: 80px;
   --sp-section: clamp(100px, 13vw, 160px); --sp-hero: clamp(64px, 10vw, 80px);
@@ -55,6 +55,7 @@ section { padding-top: var(--sp-section); }
 .hero h1 { text-wrap: balance; grid-column: 1 / span 8; font-size: var(--fs-h1); font-weight: var(--fw); line-height: var(--lh-h1); letter-spacing: var(--ls-head); }
 .hero-copy { grid-column: 9 / -1; }
 .hero-copy p { text-wrap: pretty; }
+.top nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--c-brand); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .actions { grid-column: 1 / -1; margin-top: var(--sp-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) 20px; }
 .btn { color: var(--c-white); display: inline-flex; align-items: center; height: 36px; padding: 0 var(--sp-4); border-radius: var(--r); background: var(--btn); transition: background-color .15s, color .15s, transform 160ms var(--ease-out); }
 .btn:active { transform: scale(.97); }
@@ -147,7 +148,7 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
   .lab .note { grid-row: 2; margin-bottom: 0; }
   .collage { row-gap: 0; }
   .shot:nth-child(1) { grid-column: 9 / span 4; grid-row: 1; aspect-ratio: 445 / 290; --drift: 20; }
-  .shot:nth-child(2) { grid-column: 3 / span 3; grid-row: 1; aspect-ratio: 326 / 458; margin-top: 145px; --drift: 36; }
+  .shot:nth-child(2) { grid-column: 3 / span 3; grid-row: 1; aspect-ratio: 326 / 458; margin-top: 144px; --drift: 36; }
   .shot:nth-child(3) { grid-column: 2 / span 10; grid-row: 2; aspect-ratio: 1160 / 668; margin-top: 100px; --drift: 16; }
   .shot:nth-child(4) { grid-column: 1 / span 5; grid-row: 3; aspect-ratio: 565 / 490; margin-top: 80px; --drift: 28; }
   .shot:nth-child(5) { grid-column: 10 / span 3; grid-row: 3; aspect-ratio: 326 / 430; margin-top: 240px; --drift: 40; }
@@ -181,7 +182,7 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .foot-art { display: block; width: 100%; height: auto; margin-top: -16.67%; mask-image: linear-gradient(to bottom, transparent, #000 45%); }
 .footer .legal { color: var(--grey); font-size: var(--fs-small); line-height: var(--lh-small); }
 
-.menu, .more, .m-tag { display: none; }
+.menu, .more, .m-tag, .menu-seal { display: none; }
 @media (max-width: 1199px) { :root { --fs-h1: 50px; } }
 /* menu mode: below 1400px the six links no longer fit the third column, so they collapse into the full-screen menu (also used on phones) */
 @media (max-width: 1399px) {
@@ -198,8 +199,10 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
   html:has(.top.open) { overflow: hidden; }
   .top nav { position: fixed; inset: 0; z-index: 0; display: none; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--sp-2); padding: var(--top-h) var(--pad) 0; background: var(--menu-bg); opacity: 0; transition: opacity 150ms var(--ease-out), display 150ms allow-discrete; }
   .top nav > a { font-size: 32px; line-height: 1.1; letter-spacing: var(--ls-head); }
-  .top nav .m-tag { display: block; margin-bottom: var(--sp-7); font-size: 32px; line-height: 1.1; letter-spacing: var(--ls-head); color: color-mix(in srgb, var(--c-white) 55%, transparent); }
-  .top nav .more { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-7); }
+  .top nav .m-tag { display: block; margin-bottom: var(--sp-8); font-size: 32px; line-height: 1.1; letter-spacing: var(--ls-head); color: color-mix(in srgb, var(--c-white) 55%, transparent); }
+  .top nav .more { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-8); }
+  .top nav .menu-seal { display: block; position: absolute; left: var(--pad); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); width: 96px; height: auto; rotate: 8deg; pointer-events: none; filter: drop-shadow(0 4px 6px rgb(0 0 0 / .4)); } /* same seal as the portrait, pressed into the open menu */
+  .top.open .menu-seal { animation: stamp 420ms var(--ease-out) 150ms backwards; }
   .top.open nav { display: flex; opacity: 1; }
   @starting-style { .top.open nav { opacity: 0; } }
 }
@@ -282,18 +285,24 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 @media (min-width: 641px) and (max-width: 900px) { .clients-list.wide { max-width: none; } } /* Ver B: second column at half, like the Ways rows */
 /* services hero: same image as the homepage at half the height (homepage image is the rest of the first screen) */
 .hero.short { min-height: 0; }
-.hero.short .hero-video { flex: none; min-height: 0; height: max(200px, calc(50svh - 130px)); }
+.hero.short .hero-video { flex: none; min-height: 0; height: max(200px, calc(50svh - 128px)); }
 @media (max-width: 640px) { .hero.short .hero-video { height: auto; aspect-ratio: 8 / 3; } }
 /* narrow desktop: the hand-set breaks in hero copy and About no longer fit their columns */
 @media (min-width: 901px) and (max-width: 1279px) { .hero-copy br { display: none; } }
 @media (max-width: 767px), (min-width: 901px) and (max-width: 1279px) { .about .st br { display: none; } } /* the second line only fits from 768 */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot, .shot::before { translate: none; } .js .portrait.in .seal { animation: none; } .portrait .seal { transition: none; } .shot::before { transition: none; } .js .shot::before { clip-path: none; } .btn { transition-duration: .01ms; } .hero-top > *, .hero-copy > *, .hero-video { animation-name: fade !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot, .shot::before { translate: none; } .js .portrait.in .seal, .top.open .menu-seal { animation: none; } .portrait .seal { transition: none; } .shot::before { transition: none; } .js .shot::before { clip-path: none; } .btn { transition-duration: .01ms; } .hero-top > *, .hero-copy > *, .hero-video { animation-name: fade !important; } }
 
 /* Hero entrance: staggered rise */
-.hero h1, .hero-copy p, .hero-video { animation: rise 450ms var(--ease-out) var(--d, 0ms) both; }
-.hero-copy p { --d: 70ms; } .hero-video { --d: 200ms; }
+.hero h1, .hero-copy > *, .hero-video { animation: rise 450ms var(--ease-out) var(--d, 0ms) both; }
+.hero-copy > * { --d: 70ms; } .hero-video { --d: 200ms; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes fade { from { opacity: 0; } }
+
+/* Contact: same header block as Home, no media block under it */
+.hero.talk { min-height: 0; }
+.talk .hero-top { align-items: start; } /* right column is taller than Home's, so the headline hangs from the top with it */
+.talk .meta { margin-top: var(--sp-7); }
+.meta dd .dot { margin-inline: var(--sp-3); color: var(--grey); }
 
 /* About writing: index rows, one clickable line per essay between rules */
 .writing .st { margin-bottom: var(--sp-7); }
