@@ -115,6 +115,7 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .meta dt { color: var(--c-ink-3); } /* Figma label grey */
 .row ul { list-style: disc; padding-left: 1.1em; line-height: 1.5; } /* same line rhythm as .meta, with bullets */
 .row li + li { margin-top: var(--sp-1); }
+.row li { text-wrap: pretty; } /* bullets use the full column width, no balanced short lines */
 .row li::marker { color: var(--c-ink-3); }
 .row .btn { margin-top: var(--sp-5); }
 .row[id] { scroll-margin-top: var(--top-h); }
@@ -190,7 +191,7 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .footer .follow a { display: inline; margin-top: 0; }
 .footer .dot { display: inline; margin: 0 var(--sp-4); font-weight: inherit; color: var(--grey); }
 .footer > p { grid-column: span 4; }
-.foot-art { display: block; width: 100%; height: auto; margin-top: -16.67%; mask-image: linear-gradient(to bottom, transparent, #000 45%); }
+.foot-art { display: block; width: 100%; height: auto; margin-top: -19%; mask-image: linear-gradient(to bottom, transparent, #000 45%); }
 .footer .legal { color: var(--grey); font-size: var(--fs-small); line-height: var(--lh-small); }
 
 .menu, .more, .m-tag, .menu-seal { display: none; }
@@ -264,7 +265,7 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
   .footer a + a { margin-top: 0; }
 }
 /* phones: crop the painting to the robin on its branch (right edge) */
-@media (max-width: 640px) { .foot-art { aspect-ratio: 4 / 5; object-fit: cover; object-position: 100% 100%; margin-top: -40%; }
+@media (max-width: 640px) { .foot-art { aspect-ratio: 4 / 5; object-fit: cover; object-position: 100% 100%; margin-top: -66%; }
   .hero { min-height: 0; }
   .portrait { width: 100%; }
   .hero-video { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
@@ -310,9 +311,9 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .meta dd .dot { margin-inline: var(--sp-3); color: var(--grey); }
 
 /* About writing: index rows, one clickable line per essay between rules */
-.writing .st { margin-bottom: var(--sp-7); }
+.writing .st { margin-bottom: var(--sp-5); }
 .essays { grid-column: 1 / -1; border-bottom: var(--rule); }
-.essays a { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: baseline; border-top: var(--rule); padding: var(--sp-5) 0 var(--sp-6); }
+.essays a { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: baseline; border-top: var(--rule); padding: var(--sp-5) 0; }
 .essays .t { grid-column: 1 / span 8; text-underline-offset: 3px; }
 .essays .dek { grid-column: 9 / -1; text-wrap: pretty; } /* same type as the Services body column */
 .essays .d { display: block; margin-top: var(--sp-2); color: var(--c-ink-3); } /* same grey as .meta labels */
@@ -330,4 +331,4 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .js .poster li { color: color-mix(in srgb, var(--text) 32%, var(--bg)); transition: color .35s var(--ease-out); }
 .js .poster li.on { color: var(--text); }
 .manifest .actions { margin-top: var(--sp-5); } /* the link sits right under the manifesto text */
-@media (max-width: 900px) { main .manifest.grid { row-gap: 0; } .manifest-text { grid-column: 1; max-width: 60ch; } .poster { margin-top: var(--sp-7); } .poster li { padding-block: var(--sp-3); } }
+@media (max-width: 900px) { main .manifest.grid, main .writing.grid { row-gap: 0; } .manifest-text { grid-column: 1; max-width: 60ch; } .poster { margin-top: var(--sp-7); } .poster li { padding-block: var(--sp-3); } }
