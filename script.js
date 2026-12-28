@@ -12,7 +12,7 @@ document.querySelectorAll('.shot').forEach((el) => io.observe(el));
 // Footer reveal: --reveal = share of the pinned footer the page has scrolled off (0..1)
 const rev = document.querySelector('.reveal'), page = document.querySelector('main'), still = matchMedia('(prefers-reduced-motion: reduce)');
 const reveal = () => {
-  rev.classList.toggle('tall', innerWidth <= 640 && !!document.querySelector('.hero.talk')); // Contact on phones: too short for the effect, footer just sits at the end
+  rev.classList.toggle('tall', page.offsetHeight < innerHeight); // page shorter than the screen (Contact): nothing to slide off, the pinned footer would hide behind it, so it just sits at the end
   rev.style.bottom = Math.min(0, innerHeight - rev.offsetHeight) + 'px'; // taller than the screen: pin by its top edge instead, so the top is what gets uncovered
   if (still.matches || rev.classList.contains('tall')) return rev.style.removeProperty('--reveal');
   rev.style.setProperty('--reveal', Math.max(0, Math.min(1, (innerHeight - page.getBoundingClientRect().bottom) / rev.offsetHeight)).toFixed(3));
