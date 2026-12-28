@@ -186,12 +186,12 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .footer > p { grid-column: span 4; }
 .foot-art { display: block; width: 100%; height: auto; margin-top: max(-19%, -270px); mask-image: linear-gradient(to bottom, transparent, #000 45%); } /* cap: footer stays ~285px tall, so on wide screens the painting would rise above it and its fade would be cut off */
 .footer .legal { color: var(--grey); font-size: var(--fs-small); line-height: var(--lh-small); }
-/* Footer reveal: the page slides up off a footer pinned underneath; --r (0..1, script.js) is how much of it is uncovered */
+/* Footer reveal: the page slides up off a footer pinned underneath; --reveal (0..1, script.js) is how much of it is uncovered */
 main { position: relative; z-index: 1; background: var(--bg); padding-bottom: var(--sp-8); } /* air under the last CTA before the edge that slides off the footer; the footer gives the same back below */
 .reveal { position: sticky; bottom: 0; overflow: clip; } /* clip: the sunk painting must not grow the page */
 .reveal.tall { position: static; } /* Contact on phones: no reveal, footer just sits at the end */
-.reveal .footer { opacity: calc(.2 + .8 * var(--r, 1)); }
-.reveal .foot-art { transform: translateY(calc((1 - var(--r, 1)) * 12%)); }
+.reveal .footer { opacity: calc(.2 + .8 * var(--reveal, 1)); }
+.reveal .foot-art { transform: translateY(calc((1 - var(--reveal, 1)) * 12%)); }
 
 .menu, .more { display: none; }
 @media (max-width: 1199px) { :root { --fs-h1: 50px; } }
