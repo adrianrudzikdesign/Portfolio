@@ -26,7 +26,7 @@ addEventListener('scroll', kick, { passive: true }); addEventListener('resize', 
 // Footer reveal: --r = share of the pinned footer the page has scrolled off (0..1)
 const rev = document.querySelector('.reveal'), page = document.querySelector('main');
 const reveal = () => {
-  rev.classList.toggle('tall', rev.offsetHeight > innerHeight);
+  rev.classList.toggle('tall', rev.offsetHeight > innerHeight || innerWidth <= 640); // phones: pages are too short for the effect, footer just sits at the end
   if (still.matches || rev.classList.contains('tall')) return rev.style.removeProperty('--r');
   rev.style.setProperty('--r', Math.max(0, Math.min(1, (innerHeight - page.getBoundingClientRect().bottom) / rev.offsetHeight)).toFixed(3));
 };
