@@ -242,7 +242,7 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   .about .st { margin-bottom: 0; grid-row: 1; }
   .portrait { grid-column: 1; grid-row: 3; width: min(100%, 360px); aspect-ratio: 5 / 6; justify-self: start; margin-top: var(--sp-5); } /* + 20px row gap = 40px (--sp-7) under the links */
   .about-text { max-width: 60ch; grid-row: 2; }
-  main .clients.grid { row-gap: 0; } /* title to note is .clients .st margin (8px), same as Services */
+  main .clients.grid, main .writing.grid { row-gap: 0; } /* title to note is .clients .st margin (8px), same as Services */
   .clients .note { margin-bottom: var(--sp-7); } /* 40px to the list, as on desktop */
   /* Figma mobile clients: two columns of 7, long names (11, 12) close column one */
   .clients-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); grid-auto-flow: column; column-gap: var(--sp-6); }
@@ -272,7 +272,8 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   /* every header: 100px from copy to the next section */
   /* Figma mobile services: number flush with the row top, so 40px from the note */
   .row { padding-top: 0; }
-  .row + .row { margin-top: 45px; } /* 25% less than the 60px desktop gap under the divider */
+  .row { padding-bottom: 48px; } .row + .row { margin-top: 36px; } /* divider-to-text space 20% tighter on phones */
+  main .essays a, main .tenets li { padding-block: var(--sp-4); } /* 20px -> 16px */
   .meta, .row ul { line-height: var(--lh-body); }
 }
 /* tablet: same system on a stacked page. Headers and text keep to 8 of 12 columns, Ways rows split the page in halves (6 + 6) */
