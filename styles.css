@@ -50,7 +50,7 @@ section { padding-top: var(--sp-section); }
 
 /* Hero */
 .hero { padding-top: 0; }
-.hero-top { padding-top: var(--sp-hero); padding-bottom: var(--sp-7); align-items: end; }
+.hero-top { padding-top: var(--sp-hero); padding-bottom: var(--sp-7); align-items: start; } /* top-aligned on every page, so title and copy sit at the same height when switching pages */
 .hero h1 { text-wrap: balance; grid-column: 1 / span 8; font-size: var(--fs-h1); font-weight: var(--fw); line-height: var(--lh-h1); letter-spacing: var(--ls-head); }
 .hero-copy { grid-column: 9 / -1; }
 .hero-copy p { text-wrap: pretty; }
@@ -123,45 +123,28 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 
 .legal, .shot::after { letter-spacing: 0; }
 
-/* Lab: scattered shots, edge to edge */
-.lab .st { grid-row: 1; margin-bottom: 0; }
-/* 3 equal shots per row: each spans 4 of the 12 grid columns */
-.collage { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: start; margin: var(--sp-7) var(--pad) 0; } /* 40px header-to-content, like Services and Clients */
-.shot { grid-column: span 4; border-radius: var(--r); position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ph); }
-.shot::before { content: ""; position: absolute; inset: 0; background: var(--img) center / cover no-repeat; transition: transform .25s var(--ease-out); }
-.shot::after { content: var(--n); position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--fs-small); color: var(--grey); }
+/* Lab: title and note sit left like every other section; one column of shots zig-zags left and right below, only the photo moves, inside its frame */
+.lab .st { grid-row: 1; margin-bottom: var(--sp-2); }
+.lab .note { grid-row: 2; margin-bottom: 0; }
+.collage { position: relative; display: flex; flex-direction: column; margin: var(--sp-7) var(--pad) 0; } /* 40px header-to-content, like Services and Clients */
+/* each shot sits on the 12-col grid: --start columns in, --span columns wide */
+.shot { --col: calc((100% - 11 * var(--gap)) / 12); width: calc(var(--span) * var(--col) + (var(--span) - 1) * var(--gap)); margin-left: calc(var(--start) * (var(--col) + var(--gap))); border-radius: var(--r); position: relative; overflow: hidden; isolation: isolate; background: var(--ph); }
+.shot::before { content: ""; position: absolute; inset: -12% 0; background: var(--img) center / cover no-repeat; translate: 0 calc(var(--p, 0) * -10%); transition: transform .25s var(--ease-out); } /* parallax: the photo drifts inside its frame; 12% overhang hides the edges */
+.shot::after { content: var(--n); position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; font-size: var(--fs-small); color: var(--grey); } /* label sits under the photo: only shows while an image is missing */
 /* Lab reveal: the grey placeholder box always shows, the image wipes in over it once visible */
 .js .shot::before { clip-path: inset(0 0 100% 0); }
 .js .shot.in::before { clip-path: inset(0); transition: clip-path 700ms var(--ease-drawer), transform .25s var(--ease-out); }
-/* Figma "home / lab": six shots scattered on the 12-col grid (1440 frame: col starts and px offsets measured from it). Desktop only; tablet and phone keep the even grid. */
-.collage { position: relative; }
-.shot { --drift: 0; translate: 0 calc(var(--p, 0) * var(--drift) * -1px); }
-.shot::before { inset: -12% 0; translate: 0 calc(var(--p, 0) * -10%); } /* parallax: the photo drifts inside its frame; 12% overhang hides the edges */
-@media (min-width: 901px) {
-  .lab .st { margin-bottom: var(--sp-2); }
-  .lab .note { grid-row: 2; margin-bottom: 0; }
-}
-/* Scattered shots at every width. Tablet and desktop share one composition (margins in vw so it scales with the 1440 Figma frame); phones get a taller, wider-shot version of the same rhythm. Parallax (--drift) runs everywhere. */
-.collage { row-gap: 0; }
-.shot:nth-child(n).in::before { transition-delay: 0s, 0s; }
-@media (min-width: 641px) {
-  .shot:nth-child(1) { grid-column: 9 / span 4; grid-row: 1; aspect-ratio: 445 / 290; --drift: 40; }
-  .shot:nth-child(2) { grid-column: 3 / span 3; grid-row: 1; aspect-ratio: 326 / 458; margin-top: 10vw; --drift: 56; }
-  .shot:nth-child(3) { grid-column: 2 / span 10; grid-row: 2; aspect-ratio: 1160 / 668; margin-top: 7vw; --drift: 32; }
-  .shot:nth-child(4) { grid-column: 1 / span 5; grid-row: 3; aspect-ratio: 565 / 490; margin-top: 5.5vw; --drift: 36; }
-  .shot:nth-child(5) { grid-column: 10 / span 3; grid-row: 3; aspect-ratio: 326 / 430; margin-top: 16.5vw; --drift: 80; }
-  .shot:nth-child(6) { grid-column: 4 / span 2; grid-row: 4; aspect-ratio: 207 / 248; --drift: 48; }
-}
+/* rhythm of 4, repeating: wide left, tall right, short left, narrow right of centre */
+.shot:nth-child(4n+1) { --start: 0; --span: 8; aspect-ratio: 904 / 640; margin-bottom: var(--sp-8); }
+.shot:nth-child(4n+2) { --start: 8; --span: 4; aspect-ratio: 560 / 640; }
+.shot:nth-child(4n+3) { --start: 0; --span: 5; aspect-ratio: 560 / 360; }
+.shot:nth-child(4n) { --start: 5; --span: 4; aspect-ratio: 448 / 640; margin-block: var(--sp-8); }
 @media (max-width: 640px) {
-  .shot:nth-child(1) { grid-column: 6 / -1; grid-row: 1; aspect-ratio: 445 / 290; --drift: 24; }
-  .shot:nth-child(2) { grid-column: 1 / span 5; grid-row: 1; aspect-ratio: 326 / 458; margin-top: var(--sp-8); --drift: 36; }
-  .shot:nth-child(3) { grid-column: 1 / -1; grid-row: 2; aspect-ratio: 1160 / 668; margin-top: var(--sp-7); --drift: 24; }
-  .shot:nth-child(4) { grid-column: 1 / span 7; grid-row: 3; aspect-ratio: 565 / 490; margin-top: var(--sp-7); --drift: 40; }
-  .shot:nth-child(5) { grid-column: 8 / -1; grid-row: 3; aspect-ratio: 326 / 430; margin-top: calc(var(--sp-8) + var(--sp-4)); --drift: 56; }
-  .shot:nth-child(6) { grid-column: 3 / span 5; grid-row: 4; aspect-ratio: 207 / 248; margin-top: var(--sp-7); --drift: 32; }
+  .shot:nth-child(4n+1) { --span: 10; margin-bottom: var(--sp-7); }
+  .shot:nth-child(4n+2) { --start: 5; --span: 7; }
+  .shot:nth-child(4n+3) { --span: 7; }
+  .shot:nth-child(4n) { --start: 4; --span: 7; margin-block: var(--sp-7); }
 }
-/* stagger restarts per row of 3 */
-.shot:nth-child(3n+2).in::before { transition-delay: 70ms, 0s; } .shot:nth-child(3n).in::before { transition-delay: 120ms, 0s; }
 @media (hover: hover) and (pointer: fine) { .shot:hover::before { transform: scale(1.03); } }
 
 /* Contact + footer */
@@ -224,7 +207,7 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   
   .hero-copy, .about-text, .clients-list, .note { grid-column: 1; grid-row: auto; }
   .footer > p { grid-column: span 1; }
-  .hero h1 { grid-column: 1; }
+  .hero h1 { grid-column: 1; min-height: calc(2em * var(--lh-h1)); } /* stacked: always room for two lines, so the copy starts at the same height on every page */
   .hero-copy { margin-top: var(--sp-5); }
   .btn { height: 44px; padding: 0 20px; }
   .pricing .st, .pricing .note { max-width: none; }
@@ -251,7 +234,7 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   .clients-list { grid-row: auto; }
   main .lab .grid { row-gap: var(--sp-2); }
   .lab .note { margin-bottom: 0; }
-  .lab .st { max-width: none; text-wrap: pretty; } /* Lab title runs the full width on tablet and phone */
+  .lab .st { max-width: none; text-wrap: pretty; margin-bottom: 0; } /* Lab title runs the full width on tablet and phone */
   .contact > * { width: auto; }
   .footer { grid-template-columns: 1fr 1fr; padding-bottom: var(--sp-7); row-gap: var(--sp-1); }
   .footer > p { grid-column: 1 / -1; } /* name, inquiries, follow and legal stack */
@@ -296,7 +279,7 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
 /* services hero: same image as the homepage at half the height (homepage image is the rest of the first screen) */
 /* narrow desktop: the hand-set breaks in hero copy and About no longer fit their columns */
 @media (min-width: 901px) and (max-width: 1279px) { .hero-copy br { display: none; } }
-@media (max-width: 767px), (min-width: 901px) and (max-width: 1279px) { .about .st br { display: none; } } /* the second line only fits from 768 */
+@media (max-width: 767px), (min-width: 901px) and (max-width: 1279px) { #about .st br { display: none; } } /* Home intro only: its second line fits from 768; the About page heading is short enough to keep its break */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot, .shot::before { translate: none; } .shot::before { transition: none; } .js .shot::before { clip-path: none; } .btn { transition-duration: .01ms; } .hero-top > *, .hero-copy > *, main > section.in > * { animation-name: fade !important; } }
 
 /* Hero entrance: staggered rise */
@@ -312,7 +295,6 @@ main > section.in > .st { --d: 0ms; }
 
 /* Contact: same header block as Home, no media block under it */
 .hero.talk { min-height: 0; }
-.talk .hero-top { align-items: start; } /* right column is taller than Home's, so the headline hangs from the top with it */
 .talk .meta { margin-top: var(--sp-7); }
 .meta dd .dot { margin-inline: var(--sp-3); color: var(--grey); }
 
