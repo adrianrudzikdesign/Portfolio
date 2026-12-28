@@ -326,7 +326,7 @@ main > section.in > .st { --d: 0ms; }
 /* About manifesto: title + note like other sections, five numbered tenets whose second half shows on hover or focus, closing claim */
 .manifest .st { margin-bottom: var(--sp-2); }
 .manifest .note { margin-bottom: 0; }
-.if-touch { display: none; } @media (hover: none) { .if-hover { display: none; } .if-touch { display: inline; } } /* note says Tap on touch screens */
+.if-touch { display: none; } @media (max-width: 1199px) { .if-hover { display: none; } .if-touch { display: inline; } } /* note says Tap below desktop width (phones, tablets) */
 .tenets { grid-column: 1 / -1; margin-top: var(--sp-7); border-bottom: var(--rule); }
 .tenets li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-5); align-items: baseline; border-top: var(--rule); padding-block: var(--sp-6); outline: none; text-wrap: initial; }
 .tenets .n { font-variant-numeric: tabular-nums; font-size: var(--fs-line); line-height: var(--lh-head); letter-spacing: var(--ls-head); color: var(--c-ink-3); }
