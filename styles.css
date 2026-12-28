@@ -46,7 +46,6 @@ section { padding-top: var(--sp-section); }
 .top nav { grid-column: 9 / -1; display: flex; gap: var(--sp-5); white-space: nowrap; }
 .brand { display: flex; gap: var(--sp-3); align-items: center; }
 .top .brand a:hover { text-decoration: none; }
-.top .tag { grid-column: 5 / span 4; }
 .top .brand { grid-column: 1 / span 4; }
 
 /* Hero */
@@ -185,20 +184,19 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .footer .follow a { display: inline; margin-top: 0; }
 .footer .dot { display: inline; margin: 0 var(--sp-4); font-weight: inherit; color: var(--grey); }
 .footer > p { grid-column: span 4; }
-.foot-art { display: block; width: 100%; height: auto; margin-top: -19%; mask-image: linear-gradient(to bottom, transparent, #000 45%); }
+.foot-art { display: block; width: 100%; height: auto; margin-top: max(-19%, -270px); mask-image: linear-gradient(to bottom, transparent, #000 45%); } /* cap: footer stays ~285px tall, so on wide screens the painting would rise above it and its fade would be cut off */
 .footer .legal { color: var(--grey); font-size: var(--fs-small); line-height: var(--lh-small); }
 /* Footer reveal: the page slides up off a footer pinned underneath; --r (0..1, script.js) is how much of it is uncovered */
 main { position: relative; z-index: 1; background: var(--bg); padding-bottom: var(--sp-8); } /* air under the last CTA before the edge that slides off the footer; the footer gives the same back below */
 .reveal { position: sticky; bottom: 0; overflow: clip; } /* clip: the sunk painting must not grow the page */
-.reveal.tall { position: static; } /* taller than the screen: pinning would hide its top */
+.reveal.tall { position: static; } /* Contact on phones: no reveal, footer just sits at the end */
 .reveal .footer { opacity: calc(.2 + .8 * var(--r, 1)); }
 .reveal .foot-art { transform: translateY(calc((1 - var(--r, 1)) * 12%)); }
 
-.menu, .more, .m-tag { display: none; }
+.menu, .more { display: none; }
 @media (max-width: 1199px) { :root { --fs-h1: 50px; } }
 /* menu mode: below 1400px the six links no longer fit the third column, so they collapse into the full-screen menu (also used on phones) */
 @media (max-width: 1399px) {
-  .top .tag { display: none; } /* the tagline lives in the open menu (.m-tag) */
   .menu { display: block; grid-column: 9 / -1; grid-row: 1; justify-self: end; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 12px 0 12px var(--sp-4); margin-block: -12px; }
   /* full-screen menu: dark panel under the header row, big section links centred, small links below */
   .top .brand a, .top .brand span, .top > .menu { position: relative; z-index: 1; transition: color 150ms; }
@@ -211,7 +209,6 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   html:has(.top.open) { overflow: hidden; }
   .top nav { position: fixed; inset: 0; z-index: 0; display: none; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--sp-2); padding: var(--top-h) var(--pad) 0; background: var(--menu-bg); opacity: 0; transition: opacity 150ms var(--ease-out), display 150ms allow-discrete; }
   .top nav > a { font-size: 32px; line-height: 1.1; letter-spacing: var(--ls-head); }
-  .top nav .m-tag { display: block; margin-bottom: var(--sp-8); font-size: 32px; line-height: 1.1; letter-spacing: var(--ls-head); color: color-mix(in srgb, var(--c-white) 55%, transparent); }
   .top nav .more { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-8); }
   .top.open nav { display: flex; opacity: 1; }
   @starting-style { .top.open nav { opacity: 0; } }
@@ -222,7 +219,6 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   main .grid { row-gap: var(--sp-7); }
   .top { grid-template-columns: 1fr auto; column-gap: var(--sp-3); row-gap: 0; padding-block: var(--sp-3); }
   .top .brand { grid-column: 1; grid-row: 1; }
-  .top .tag { grid-column: 1; grid-row: 2; }
   .top .menu { grid-column: 2; grid-row: 1; }
   
   .hero-copy, .about-text, .clients-list, .note { grid-column: 1; grid-row: auto; }
@@ -246,7 +242,7 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   .clients .note { margin-bottom: var(--sp-7); } /* 40px to the list, as on desktop */
   /* Figma mobile clients: two columns of 7, long names (11, 12) close column one */
   .clients-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); grid-auto-flow: column; column-gap: var(--sp-6); }
-  .clients-list li { white-space: nowrap; }
+  .clients-list li { white-space: nowrap; } .clients-list li:has(a) { white-space: normal; } /* the CTA may wrap on narrow phones */
   .clients-list li:nth-child(n+6):nth-child(-n+10), .clients-list li:nth-child(n+13) { order: 1; }
   .clients .st, .pricing > .st, .lab .st, .contact h2 { font-size: 26px; } /* section titles keep desktop size */
   main .hero-top.grid { row-gap: 0; }
