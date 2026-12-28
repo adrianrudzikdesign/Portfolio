@@ -16,6 +16,7 @@
   /* font */
   --font: "Geist", system-ui, sans-serif; --fw: 400; --fw-bold: 600;
   --fs-small: 12px; --fs-body: 14px; --fs-h2: 26px; --fs-h1: 60px;
+  --fs-line: clamp(26px, 2.8vw, 40px); /* manifesto tenets */
   --lh-h1: 1; --lh-head: 1.2; --lh-body: 1.3; --lh-small: 1.36;
   --ls-head: -.02em; --ls-body: 0;
   /* space scale (the reference's 4/10/14/20/30/40 rhythm) */
@@ -322,14 +323,17 @@ main > section.in > .st { --d: 0ms; }
 @media (hover: hover) and (pointer: fine) { .essays a:hover { text-decoration: none; } .essays a:hover .t { text-decoration: underline; text-decoration-color: var(--c-brand); } }
 @media (max-width: 900px) { .essays a { grid-template-columns: 1fr; row-gap: var(--sp-2); } .essays .t, .essays .d { grid-column: auto; } }
 
-/* About manifesto: poster lines at H1 size; the line at screen centre turns to ink, the rest sit muted (script.js toggles .on) */
+/* About manifesto: title + note like other sections, five numbered tenets whose second half shows on hover or focus, closing claim */
 .manifest .st { margin-bottom: var(--sp-2); }
-.manifest .note { margin-bottom: 0; } /* title + note exactly like Services and Clients */
-.manifest-text { grid-column: 1 / span 4; margin-top: var(--sp-5); }
-.manifest-text p + p { margin-top: var(--sp-5); }
-.poster { grid-column: 1 / -1; margin-top: var(--sp-8); }
-.poster li { font-size: var(--fs-h1); line-height: 1.1; letter-spacing: var(--ls-head); text-wrap: balance; padding-block: var(--sp-4); } /* 32px between lines: one line reads at a time */
-.js .poster li { color: color-mix(in srgb, var(--text) 32%, var(--bg)); transition: color .35s var(--ease-out); }
-.js .poster li.on { color: var(--text); }
-.manifest .actions { margin-top: var(--sp-5); } /* the link sits right under the manifesto text */
-@media (max-width: 900px) { main .manifest.grid, main .writing.grid { row-gap: 0; } .manifest-text { grid-column: 1; max-width: 60ch; } .poster { margin-top: var(--sp-7); } .poster li { padding-block: var(--sp-3); } }
+.manifest .note { margin-bottom: 0; }
+.tenets { grid-column: 1 / -1; margin-top: var(--sp-7); border-bottom: var(--rule); }
+.tenets li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-5); align-items: baseline; border-top: var(--rule); padding-block: var(--sp-6); outline: none; text-wrap: initial; }
+.tenets .n { font-variant-numeric: tabular-nums; font-size: var(--fs-line); line-height: var(--lh-head); letter-spacing: var(--ls-head); color: var(--c-ink-3); }
+.tenets .t { min-height: calc(2em * 1.2); font-size: var(--fs-line); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
+.tenets .half { color: var(--c-ink-3); opacity: 0; transition: opacity .25s var(--ease-out); } /* hidden by opacity, so screen readers still read it; .t reserves two lines so rows match and nothing jumps on hover */
+.tenets li:hover .half, .tenets li:focus .half { opacity: 1; }
+.tenets li:focus-visible .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.manifest .claim { grid-column: 1 / span 6; margin-top: var(--sp-section); font-size: var(--fs-h2); line-height: var(--lh-head); letter-spacing: var(--ls-head); text-wrap: balance; } /* same as .st */
+.manifest .claim del { color: var(--c-ink-3); text-decoration-thickness: 1px; }
+.manifest .actions { margin-top: var(--sp-5); }
+@media (max-width: 900px) { main .manifest.grid { row-gap: 0; } .manifest .claim { grid-column: 1; } .tenets li { padding-block: var(--sp-5); } .manifest .claim { margin-top: var(--sp-8); } }
