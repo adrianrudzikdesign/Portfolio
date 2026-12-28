@@ -173,9 +173,9 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .contact p { margin-top: var(--sp-3); }
 .contact .actions { margin-top: var(--sp-5); }
 /* sits above the painting, which slides up under the columns (Figma footer: divider 84px down, columns 100px below it) */
-.footer { position: relative; z-index: 1; padding-top: calc(var(--sp-section) + var(--sp-8)); row-gap: 60px; } /* divider one section-gap below the CTA, columns 80px below the divider */
+.footer { position: relative; z-index: 1; padding-top: var(--sp-section); row-gap: 60px; } /* divider one section-gap below the CTA, columns 80px below the divider */
 /* divider between the contact CTA and the footer; line colour mixed 50% into the page */
-.footer::before { content: ""; position: absolute; top: var(--sp-section); left: var(--pad); right: var(--pad); border-top: 1px solid color-mix(in srgb, var(--c-line) 50%, var(--bg)); }
+.footer::before { content: ""; position: absolute; top: calc(var(--sp-section) - var(--sp-8)); left: var(--pad); right: var(--pad); border-top: 1px solid color-mix(in srgb, var(--c-line) 50%, var(--bg)); }
 /* column titles share the h3 style used in Services / Ways to work */
 .footer span { display: block; color: var(--text); font-weight: var(--fw-bold); margin-bottom: var(--sp-3); }
 .footer a { display: block; }
@@ -186,6 +186,12 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .footer > p { grid-column: span 4; }
 .foot-art { display: block; width: 100%; height: auto; margin-top: -19%; mask-image: linear-gradient(to bottom, transparent, #000 45%); }
 .footer .legal { color: var(--grey); font-size: var(--fs-small); line-height: var(--lh-small); }
+/* Footer reveal: the page slides up off a footer pinned underneath; --r (0..1, script.js) is how much of it is uncovered */
+main { position: relative; z-index: 1; background: var(--bg); padding-bottom: var(--sp-8); } /* air under the last CTA before the edge that slides off the footer; the footer gives the same back below */
+.reveal { position: sticky; bottom: 0; overflow: clip; } /* clip: the sunk painting must not grow the page */
+.reveal.tall { position: static; } /* taller than the screen: pinning would hide its top */
+.reveal .footer { opacity: calc(.2 + .8 * var(--r, 1)); }
+.reveal .foot-art { transform: translateY(calc((1 - var(--r, 1)) * 12%)); }
 
 .menu, .more, .m-tag { display: none; }
 @media (max-width: 1199px) { :root { --fs-h1: 50px; } }
@@ -261,7 +267,7 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
   .portrait { width: 100%; }
   .hero-copy br { display: none; } /* Figma mobile: copy wraps freely */
   .hero-top { padding-bottom: 0; } main .hero + section { padding-top: 100px; }
-  body:has(.hero.talk) .footer { padding-top: calc(100px + var(--sp-8)); } body:has(.hero.talk) .footer::before { top: 100px; } main .talk .meta { margin-top: 100px; } /* Contact has no section after the header: divider sits 100px under the copy */
+  body:has(.hero.talk) .footer { padding-top: 100px; } body:has(.hero.talk) .footer::before { top: calc(100px - var(--sp-8)); } main .talk .meta { margin-top: 100px; } /* Contact has no section after the header: divider sits 100px under the copy */
   /* every header: 100px from copy to the next section */
   /* Figma mobile services: number flush with the row top, so 40px from the note */
   .row { padding-top: 0; }
@@ -286,13 +292,18 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 /* narrow desktop: the hand-set breaks in hero copy and About no longer fit their columns */
 @media (min-width: 901px) and (max-width: 1279px) { .hero-copy br { display: none; } }
 @media (max-width: 767px), (min-width: 901px) and (max-width: 1279px) { .about .st br { display: none; } } /* the second line only fits from 768 */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot, .shot::before { translate: none; } .shot::before { transition: none; } .js .shot::before { clip-path: none; } .btn { transition-duration: .01ms; } .hero-top > *, .hero-copy > * { animation-name: fade !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot, .shot::before { translate: none; } .shot::before { transition: none; } .js .shot::before { clip-path: none; } .btn { transition-duration: .01ms; } .hero-top > *, .hero-copy > *, main > section.in > * { animation-name: fade !important; } }
 
 /* Hero entrance: staggered rise */
 .hero h1, .hero-copy > * { animation: rise 450ms var(--ease-out) var(--d, 0ms) both; }
 .hero-copy > * { --d: 70ms; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes fade { from { opacity: 0; } }
+
+/* Section entrance: once per view, title first, content 60ms after; same rise as the hero (Shots keep their own wipe) */
+.js main > section:not(.hero, .lab):not(.in) > * { opacity: 0; }
+main > section.in > * { animation: rise 450ms var(--ease-out) var(--d, 60ms) backwards; } /* backwards: nothing lingers after it ends */
+main > section.in > .st { --d: 0ms; }
 
 /* Contact: same header block as Home, no media block under it */
 .hero.talk { min-height: 0; }

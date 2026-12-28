@@ -26,3 +26,16 @@ const kick = () => { raf = raf || requestAnimationFrame(tick); };
 const vis = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? live.add(e.target) : live.delete(e.target)); kick(); }, { rootMargin: '10% 0px' });
 shots.forEach((el) => vis.observe(el));
 addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick);
+
+// Footer reveal: --r = share of the pinned footer the page has scrolled off (0..1)
+const rev = document.querySelector('.reveal'), page = document.querySelector('main');
+const reveal = () => {
+  rev.classList.toggle('tall', rev.offsetHeight > innerHeight);
+  if (still.matches || rev.classList.contains('tall')) return rev.style.removeProperty('--r');
+  rev.style.setProperty('--r', Math.max(0, Math.min(1, (innerHeight - page.getBoundingClientRect().bottom) / rev.offsetHeight)).toFixed(3));
+};
+addEventListener('scroll', reveal, { passive: true }); addEventListener('resize', reveal); addEventListener('load', reveal); reveal();
+
+// Section entrance: each section rises in once when its top is 15% into the screen
+const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); so.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
+document.querySelectorAll('main > section:not(.hero, .lab)').forEach((el) => so.observe(el));
