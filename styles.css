@@ -133,7 +133,7 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .shot.near::before, html:not(.js) .shot::before { background-image: var(--img); }
 /* Lab reveal: the grey placeholder box always shows, the image wipes in over it once visible */
 .js .shot::before { clip-path: inset(0 0 100% 0); }
-.js .shot.in::before { clip-path: inset(0); transition: clip-path 700ms var(--ease-drawer), transform .25s var(--ease-out); }
+.js .shot.in.loaded::before { clip-path: inset(0); transition: clip-path 700ms var(--ease-drawer), transform .25s var(--ease-out); }
 /* rhythm of 4, repeating: wide left, tall right, short left, narrow right of centre */
 .shot:nth-child(4n+1) { --start: 0; --span: 8; aspect-ratio: 904 / 640; margin-bottom: var(--sp-8); }
 .shot:nth-child(4n+2) { --start: 8; --span: 4; aspect-ratio: 560 / 640; }
@@ -188,7 +188,7 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   .top.open .menu { color: var(--menu-dim); grid-column: -2 / -1; justify-self: end; padding: var(--sp-3) 0 var(--sp-3) var(--sp-4); } /* open: Close sits in the right corner at every menu width */
   .top.open :focus-visible { outline-color: var(--c-white); }
   html:has(.top.open) { overflow: hidden; }
-  .top nav { position: fixed; inset: 0; z-index: 0; display: none; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--sp-2); padding: var(--top-h) var(--pad) 0; background: var(--menu-bg); opacity: 0; transition: opacity 150ms var(--ease-out), display 150ms allow-discrete; }
+  .top nav { position: fixed; inset: 0; z-index: 0; display: none; flex-direction: column; justify-content: safe center; align-items: flex-start; gap: var(--sp-2); padding: var(--top-h) var(--pad) 0; overflow-y: auto; /* short screens (landscape phones): scrolls instead of cutting links off */ background: var(--menu-bg); opacity: 0; transition: opacity 150ms var(--ease-out), display 150ms allow-discrete; }
   .top nav > a { font-size: var(--fs-menu); line-height: 1.1; letter-spacing: var(--ls-head); }
   .top nav .more { display: flex; flex-direction: column; margin-top: calc(var(--sp-8) - (var(--tap) - var(--fs-body) * var(--lh-body)) / 2); } /* each small link is a full tap row; the margin takes back its extra top half so the 80px gap to the big links stays */
   .top nav .more a { display: flex; align-items: center; min-height: var(--tap); }

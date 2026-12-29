@@ -12,8 +12,9 @@ matchMedia('(min-width: 1400px)').addEventListener('change', (e) => e.matches &&
 // Lab: reveal each shot once as it scrolls into view
 const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
 document.querySelectorAll('.shot').forEach((el) => io.observe(el));
-// Lab lazy load: a shot gets its photo (.near) one screen before it scrolls in
-const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('near'); near.unobserve(e.target); } }), { rootMargin: '100% 0px' });
+// Lab lazy load: a shot gets its photo (.near) one screen before it scrolls in; .loaded lets the wipe run only once the photo is there
+const load = (el) => { el.classList.add('near'); const img = new Image(); img.onload = img.onerror = () => el.classList.add('loaded'); img.src = el.style.getPropertyValue('--img').match(/url\(['"]?(.*?)['"]?\)/)[1]; };
+const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }), { rootMargin: '100% 0px' });
 document.querySelectorAll('.shot').forEach((el) => near.observe(el));
 
 // Footer reveal (--reveal = share of the pinned footer the page has scrolled off, 0..1)
@@ -67,4 +68,5 @@ const pack = () => {
   }
   items.at(-1).style.order = ++n;
 };
-document.fonts.ready.then(pack); addEventListener('resize', pack);
+document.fonts.ready.then(() => { packedW = -1; pack(); }); // re-measure in Geist even if a resize already packed with the fallback font
+ addEventListener('resize', pack);
