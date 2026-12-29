@@ -6,35 +6,42 @@
   --c-white: #fff; --c-black: #000; --c-brand: #f25a16; /* from logo.svg */
   /* color: roles */
   --bg: var(--c-paper); --text: var(--c-ink); --grey: var(--c-ink-2);
-  --btn: var(--c-ink); --btn-hover: var(--c-brand); --btn-hover-text: var(--c-black);
-  --muted: color-mix(in srgb, var(--text) 28%, var(--bg)); /* row numbers */
-  --ph: color-mix(in srgb, var(--c-line) 35%, var(--c-paper));
+  --ph: color-mix(in srgb, var(--c-line) 35%, var(--c-paper)); /* empty image boxes */
   --focus: var(--c-ink);
+  --underline: color-mix(in srgb, var(--text) 35%, transparent); /* resting underline of .ul links */
+  --line-soft: color-mix(in srgb, var(--c-line) 50%, var(--bg)); /* footer divider */
+  --menu-bg: color-mix(in srgb, var(--c-ink) 90%, var(--c-black));
+  --menu-dim: color-mix(in srgb, var(--c-white) 55%, transparent); /* Close label on the menu panel */
   /* dividers + radius */
-  --rule: 1px solid var(--c-line); --rule-thin: .5px solid var(--c-line);
+  --rule: 1px solid var(--c-line);
   --r: 4px; /* every corner radius on the site uses this */
   /* font */
   --font: "Geist", system-ui, sans-serif; --fw: 400; --fw-bold: 600;
-  --fs-small: 12px; --fs-body: 14px; --fs-h2: 26px; --fs-h1: 60px;
+  --fs-small: 12px; --fs-body: 14px; --fs-h2-lg: 26px; --fs-h2: var(--fs-h2-lg); --fs-h1: 60px;
   --fs-line: clamp(26px, 2.8vw, 40px); /* manifesto tenets */
+  --fs-menu: 32px; /* section links in the full-screen menu */
   --lh-h1: 1; --lh-head: 1.2; --lh-body: 1.5; --lh-small: 1.36;
   --ls-head: -.02em; --ls-body: 0;
-  /* space scale (the reference's 4/10/14/20/30/40 rhythm) */
+  /* space scale */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 32px; --sp-7: 40px; --sp-8: 80px;
+  --sp-row: 60px; /* air after a rule (Services rows, footer rows) */
   --sp-section: clamp(100px, 13vw, 160px); --sp-hero: clamp(64px, 10vw, 80px);
   --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-drawer: cubic-bezier(.32, .72, 0, 1);
-  --pad: 20px; --gap: var(--sp-6); --top-h: 60px; /* sticky header height */
+  --pad: 20px; --gap: var(--sp-6);
+  --top-h: calc(2 * var(--sp-4) + var(--fs-body) * var(--lh-body)); /* sticky header height: its padding plus one body line */
+  --tap: 44px; /* minimum touch target */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { color: var(--text); font: var(--fw) var(--fs-body)/var(--lh-body) var(--font); letter-spacing: var(--ls-body); -webkit-font-smoothing: antialiased; font-kerning: normal; }
-/* Grain: fixed overlay so it also covers the solid sticky header and mobile menu */
-body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .26; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* Grain: fixed overlay so it also covers the solid sticky header and mobile menu.
+   grain.png is the old SVG fractal noise (multiply, 26%) baked to black-with-alpha: same look, no blend mode to composite on every scroll frame. 2x tile for sharp screens */
+body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: url("assets/grain.png") 0 0 / 160px 160px; }
 a, a.g { color: var(--text); text-decoration: none; }
 ul { list-style: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-.ul { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color .2s, text-decoration-thickness .2s; }
-@media (hover: hover) and (pointer: fine) { a:not(.btn):hover { text-decoration: underline; text-decoration-color: var(--c-brand); text-decoration-thickness: 2px; text-underline-offset: 3px; } } /* no sticky underline after a tap */
+.ul { text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color .2s, text-decoration-thickness .2s; }
+@media (hover: hover) and (pointer: fine) { a:hover { text-decoration: underline; text-decoration-color: var(--c-brand); text-decoration-thickness: 2px; text-underline-offset: 3px; } } /* no sticky underline after a tap */
 .g { color: var(--grey); }
 
 /* 12-column grid shared by every block; 3 big columns = groups of 4 (cols 1-4, 5-8, 9-12) */
@@ -54,16 +61,13 @@ section { padding-top: var(--sp-section); }
 .hero h1 { text-wrap: balance; grid-column: 1 / span 8; font-size: var(--fs-h1); font-weight: var(--fw); line-height: var(--lh-h1); letter-spacing: var(--ls-head); }
 .hero-copy { grid-column: 9 / -1; }
 .hero-copy p { text-wrap: pretty; }
-/* Home hero fills the first screen: headline and copy sit on its bottom edge, copy stays in columns 9-12. --hdr is the sticky header: its padding plus one body line */
-.hero.full { --hdr: calc(2 * var(--sp-4) + var(--fs-body) * var(--lh-body)); display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - var(--hdr)); }
-.hero.full .hero-top { align-items: last baseline; padding-bottom: var(--sp-7); }
+/* Home hero fills the first screen under the sticky header: headline and copy sit on its bottom edge, copy stays in columns 9-12 */
+.hero.full { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - var(--top-h)); }
+.hero.full .hero-top { align-items: last baseline; padding-bottom: var(--sp-7); } /* keeps 40px on phones too, where other heroes drop it */
 .hero.full h1 { font-size: clamp(var(--fs-h1), 8vw, 160px); } /* "earns its place" still fits columns 1-8 at every desktop width */
-.top nav a[aria-current="page"], .top .logo[aria-current="page"] { font-weight: 600; }
+.top nav a[aria-current="page"], .top .logo[aria-current="page"] { font-weight: var(--fw-bold); }
 .top nav a:hover { text-decoration: none; }
-.actions { grid-column: 1 / -1; margin-top: var(--sp-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) 20px; }
-.btn { color: var(--c-white); display: inline-flex; align-items: center; height: 36px; padding: 0 var(--sp-4); border-radius: var(--r); background: var(--btn); transition: background-color .15s, color .15s, transform 160ms var(--ease-out); }
-.btn:active { transform: scale(.97); }
-@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--btn-hover); color: var(--btn-hover-text); } }
+.actions { grid-column: 1 / -1; margin-top: var(--sp-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); }
 
 /* Statement: big text that opens each section */
 .st { text-wrap: balance; grid-column: 1 / span 6; margin-bottom: var(--sp-8); font-size: var(--fs-h2); font-weight: var(--fw); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
@@ -73,8 +77,6 @@ section { padding-top: var(--sp-section); }
 h3 { font-size: var(--fs-body); font-weight: var(--fw-bold); line-height: var(--lh-body); margin-bottom: var(--sp-5); }
 p { text-wrap: pretty; }
 li, dd { text-wrap: balance; } /* short items: even lines, never one long word alone */
-.col ul { margin-top: 0; }
-.col li + li { margin-top: var(--sp-1); }
 .about-text p + p { margin-top: var(--sp-5); }
 .about-text .rec { margin-top: var(--sp-5); }
 /* desktop: the two "Looking for…" blocks hang from the bottom edge of the portrait */
@@ -86,34 +88,29 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .about .st { grid-row: 1; margin-bottom: var(--sp-6); }
 .about-text { grid-column: 1 / span 4; grid-row: 2; }
 .portrait { position: relative; border-radius: var(--r); grid-column: 9 / -1; grid-row: 2; width: 100%; aspect-ratio: 5 / 7; }
-.portrait .photo { display: block; width: 100%; height: 100%; border-radius: var(--r); background: var(--ph) center / cover no-repeat; }
+.portrait .photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: var(--r); background: var(--ph); object-fit: cover; }
 
-/* Editorial rows (Services, Ways): rule on top, muted number, title left, copy from the half line */
+/* Editorial rows (Services, Ways): rule on top, title left, copy from the right third */
 .pricing { padding-inline: var(--pad); }
-.pricing .st { margin-bottom: var(--sp-2); }
-.pricing .st { max-width: calc((100% - var(--gap)) / 2); }
-.pricing .note { max-width: calc((100% - 2 * var(--gap)) / 3); } /* .pricing is not a grid: keep text inside one big column */
-.pricing .note { margin-bottom: 0; }
-.rows { margin-top: var(--sp-7); border-top: var(--rule); padding-top: calc(var(--sp-7) + var(--sp-5)); } /* 40px after the note, then a rule and the same 80px air every row gets after its rule */
-.row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); grid-template-rows: auto 1fr; align-items: start; border-bottom: var(--rule); padding: var(--sp-5) 0 calc(var(--sp-7) + var(--sp-5)); }
-.row + .row { margin-top: calc(var(--sp-7) + var(--sp-5)); } /* Figma: rule closes each row, 60px air before the next one */
+.pricing .st { margin-bottom: var(--sp-2); max-width: calc((100% - var(--gap)) / 2); }
+.pricing .note { max-width: calc((100% - 2 * var(--gap)) / 3); margin-bottom: 0; } /* .pricing is not a grid: keep text inside one big column */
+.rows { margin-top: var(--sp-7); border-top: var(--rule); padding-top: var(--sp-row); } /* 40px after the note, then a rule and the same air every row gets after its rule */
+.row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); grid-template-rows: auto 1fr; align-items: start; border-bottom: var(--rule); padding: var(--sp-5) 0 var(--sp-row); }
+.row + .row { margin-top: var(--sp-row); } /* Figma: rule closes each row, then air before the next one */
 .row h3 { grid-column: 1 / span 4; grid-row: 2; margin: 0; font-size: var(--fs-h2); font-weight: var(--fw); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
 .row .body { grid-column: 9 / -1; grid-row: 2; }
 .row .lead { margin-bottom: var(--sp-4); }
 .meta { display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-3); row-gap: var(--sp-1); line-height: 1.5; margin-bottom: var(--sp-6); } /* same rhythm as .clients-list */
 .meta:last-child { margin-bottom: 0; }
 .pricing .cta { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: calc(var(--sp-8) + var(--sp-5)); } /* 100px after the last rule */
-.pricing .cta .st { grid-column: 9 / -1; max-width: none; }
-.pricing .cta .actions { grid-column: 9 / -1; }
-.pricing .cta .st { margin-bottom: 0; }
-.pricing .cta .actions { gap: 0; }
+.pricing .cta .st { grid-column: 9 / -1; max-width: none; margin-bottom: 0; }
+.pricing .cta .actions { grid-column: 9 / -1; gap: 0; }
 .pricing .cta .dot { margin-inline: var(--sp-4); color: var(--grey); }
 .meta dt { color: var(--c-ink-3); } /* Figma label grey */
 .row ul { list-style: disc; padding-left: 1.1em; line-height: 1.5; } /* same line rhythm as .meta, with bullets */
 .row li + li { margin-top: var(--sp-1); }
 .row li { text-wrap: pretty; } /* bullets use the full column width, no balanced short lines */
 .row li::marker { color: var(--c-ink-3); }
-.row .btn { margin-top: var(--sp-5); }
 .row[id] { scroll-margin-top: var(--top-h); }
 .hero-copy p + p { margin-top: var(--sp-4); }
 
@@ -124,16 +121,16 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .clients-list li { break-inside: avoid; padding-bottom: var(--sp-1); } /* padding, not li+li margin: keeps column tops aligned */
 @media (min-width: 901px) { .clients-list.wide { grid-column: 1 / -1; column-count: 3; } } /* 3 columns, each starts with a 4-col block like the footer */
 
-.legal, .shot::after { letter-spacing: 0; }
-
 /* Lab: title and note sit left like every other section; one column of shots zig-zags left and right below, only the photo moves, inside its frame */
 .lab .st { grid-row: 1; margin-bottom: var(--sp-2); }
 .lab .note { grid-row: 2; margin-bottom: 0; }
 .collage { position: relative; display: flex; flex-direction: column; margin: var(--sp-7) var(--pad) 0; } /* 40px header-to-content, like Services and Clients */
 /* each shot sits on the 12-col grid: --start columns in, --span columns wide */
 .shot { --col: calc((100% - 11 * var(--gap)) / 12); width: calc(var(--span) * var(--col) + (var(--span) - 1) * var(--gap)); margin-left: calc(var(--start) * (var(--col) + var(--gap))); border-radius: var(--r); position: relative; overflow: hidden; isolation: isolate; background: var(--ph); }
-.shot::before { content: ""; position: absolute; inset: -12% 0; background: var(--img) center / cover no-repeat; translate: 0 calc(var(--p, 0) * -10%); transition: transform .25s var(--ease-out); } /* parallax: the photo drifts inside its frame; 12% overhang hides the edges */
+.shot::before { content: ""; position: absolute; inset: -12% 0; background: center / cover no-repeat; translate: 0 calc(var(--p, 0) * -10%); transition: transform .25s var(--ease-out); } /* parallax: the photo drifts inside its frame; 12% overhang hides the edges */
 .shot::after { content: var(--n); position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; font-size: var(--fs-small); color: var(--grey); } /* label sits under the photo: only shows while an image is missing */
+/* Lab lazy load: the photo is only requested once script.js marks the shot .near (or right away without JS) */
+.shot.near::before, html:not(.js) .shot::before { background-image: var(--img); }
 /* Lab reveal: the grey placeholder box always shows, the image wipes in over it once visible */
 .js .shot::before { clip-path: inset(0 0 100% 0); }
 .js .shot.in::before { clip-path: inset(0); transition: clip-path 700ms var(--ease-drawer), transform .25s var(--ease-out); }
@@ -154,14 +151,13 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .contact { padding: var(--sp-section) var(--pad) 0; } /* same rhythm as every other section */
 /* text stays inside the middle big column */
 .contact > * { width: calc((100% - 2 * var(--gap)) / 3); } /* 4 grid columns from the left, like the services CTA */
-.contact h2 { font-size: var(--fs-h2); font-weight: var(--fw); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
-.contact h2 { text-wrap: balance; }
+.contact h2 { font-size: var(--fs-h2); font-weight: var(--fw); line-height: var(--lh-head); letter-spacing: var(--ls-head); text-wrap: balance; }
 .contact p { margin-top: var(--sp-3); }
 .contact .actions { margin-top: var(--sp-5); }
-/* sits above the painting, which slides up under the columns (Figma footer: divider 84px down, columns 100px below it) */
-.footer { position: relative; z-index: 1; padding-top: var(--sp-section); row-gap: 60px; } /* divider one section-gap below the CTA, columns 80px below the divider */
-/* divider between the contact CTA and the footer; line colour mixed 50% into the page */
-.footer::before { content: ""; position: absolute; top: calc(var(--sp-section) - var(--sp-8)); left: var(--pad); right: var(--pad); border-top: 1px solid color-mix(in srgb, var(--c-line) 50%, var(--bg)); }
+/* sits above the painting, which slides up under the columns */
+.footer { position: relative; z-index: 1; padding-top: var(--sp-section); row-gap: var(--sp-row); } /* columns one section-gap below the top, the divider 80px above them */
+/* divider between the contact CTA and the footer */
+.footer::before { content: ""; position: absolute; top: calc(var(--sp-section) - var(--sp-8)); left: var(--pad); right: var(--pad); border-top: 1px solid var(--line-soft); }
 /* column titles share the h3 style used in Services / Ways to work */
 .footer span { display: block; color: var(--text); font-weight: var(--fw-bold); margin-bottom: var(--sp-3); }
 .footer a { display: block; }
@@ -183,36 +179,33 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
 @media (max-width: 1199px) { :root { --fs-h1: 50px; } }
 /* menu mode: below 1400px the six links no longer fit the third column, so they collapse into the full-screen menu (also used on phones) */
 @media (max-width: 1399px) {
-  .menu { display: block; grid-column: 9 / -1; grid-row: 1; justify-self: start; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 12px var(--sp-4) 12px 0; margin-block: -12px; }
+  .menu { display: block; grid-column: 9 / -1; grid-row: 1; justify-self: start; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: var(--sp-3) var(--sp-4) var(--sp-3) 0; margin-block: calc(-1 * var(--sp-3)); }
   /* full-screen menu: dark panel under the header row, big section links centred, small links below */
   .top .brand a, .top .brand span, .top > .menu { position: relative; z-index: 1; transition: color 150ms; }
-  .top { --menu-bg: color-mix(in srgb, var(--c-ink) 90%, var(--c-black)); }
   .top { transition: background-color 150ms var(--ease-out); } /* fades with the panel, no dark strip first */
   .top.open { background: var(--menu-bg); color: var(--c-white); }
-  .top.open .menu, .top.open a { color: var(--c-white); }
-  .top.open .menu { color: color-mix(in srgb, var(--c-white) 55%, transparent); }
-  .top.open .menu { grid-column: -2 / -1; justify-self: end; padding: 12px 0 12px var(--sp-4); } /* open: Close sits in the right corner at every menu width */
+  .top.open a { color: var(--c-white); }
+  .top.open .menu { color: var(--menu-dim); grid-column: -2 / -1; justify-self: end; padding: var(--sp-3) 0 var(--sp-3) var(--sp-4); } /* open: Close sits in the right corner at every menu width */
   .top.open :focus-visible { outline-color: var(--c-white); }
   html:has(.top.open) { overflow: hidden; }
   .top nav { position: fixed; inset: 0; z-index: 0; display: none; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--sp-2); padding: var(--top-h) var(--pad) 0; background: var(--menu-bg); opacity: 0; transition: opacity 150ms var(--ease-out), display 150ms allow-discrete; }
-  .top nav > a { font-size: 32px; line-height: 1.1; letter-spacing: var(--ls-head); }
-  .top nav .more { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-8); }
+  .top nav > a { font-size: var(--fs-menu); line-height: 1.1; letter-spacing: var(--ls-head); }
+  .top nav .more { display: flex; flex-direction: column; margin-top: calc(var(--sp-8) - (var(--tap) - var(--fs-body) * var(--lh-body)) / 2); } /* each small link is a full tap row; the margin takes back its extra top half so the 80px gap to the big links stays */
+  .top nav .more a { display: flex; align-items: center; min-height: var(--tap); }
   .top.open nav { display: flex; opacity: 1; }
   @starting-style { .top.open nav { opacity: 0; } }
 }
 @media (max-width: 900px) {
-  :root { --fs-h1: 40px; --fs-h2: 1.25rem; --gap: var(--sp-4); }
-    .grid { grid-template-columns: 1fr; row-gap: var(--sp-3); }
+  :root { --fs-h1: 40px; --fs-h2: 1.25rem; --gap: var(--sp-4); --top-h: calc(2 * var(--sp-3) + var(--fs-body) * var(--lh-body)); }
+  .grid { grid-template-columns: 1fr; row-gap: var(--sp-3); }
   main .grid { row-gap: var(--sp-7); }
   .top { grid-template-columns: 1fr auto; column-gap: var(--sp-3); row-gap: 0; padding-block: var(--sp-3); }
   .top .brand { grid-column: 1; grid-row: 1; }
   .top .menu { grid-column: 2; grid-row: 1; }
-  
   .hero-copy, .about-text, .clients-list, .note { grid-column: 1; grid-row: auto; }
   .footer > p { grid-column: span 1; }
   .hero h1 { grid-column: 1; min-height: calc(2em * var(--lh-h1)); } /* stacked: always room for two lines, so the copy starts at the same height on every page */
   .hero-copy { margin-top: var(--sp-5); }
-  .btn { height: 44px; padding: 0 20px; }
   .pricing .st, .pricing .note { max-width: none; }
   .pricing .cta { grid-template-columns: 1fr; }
   .pricing .cta .st, .pricing .cta .actions { grid-column: 1; }
@@ -229,10 +222,9 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   /* tablet clients: two columns of 10, filled top to bottom */
   .clients-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(10, auto); grid-auto-flow: column; column-gap: var(--sp-6); }
   .clients-list li { white-space: nowrap; } .clients-list li:has(a) { white-space: normal; } /* the CTA may wrap on narrow phones */
-  .clients .st, .pricing > .st, .lab .st, .contact h2 { font-size: 26px; } /* section titles keep desktop size */
+  .clients .st, .pricing > .st, .lab .st, .contact h2 { font-size: var(--fs-h2-lg); } /* section titles keep desktop size */
   main .hero-top.grid { row-gap: 0; }
   .note { margin-bottom: var(--sp-4); }
-  .clients-list { grid-row: auto; }
   main .lab .grid { row-gap: var(--sp-2); }
   .lab .note { margin-bottom: 0; }
   .lab .st { max-width: none; text-wrap: pretty; margin-bottom: 0; } /* Lab title runs the full width on tablet and phone */
@@ -240,31 +232,23 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   .footer { grid-template-columns: 1fr 1fr; padding-bottom: var(--sp-7); row-gap: var(--sp-1); }
   .footer > p { grid-column: 1 / -1; } /* name, inquiries, follow and legal stack */
   .footer > p:not(.legal) { margin-bottom: calc(var(--sp-7) - var(--sp-1)); }
-  .footer a { padding-block: 4px; }
+  .footer a { padding-block: var(--sp-1); }
   .footer a + a { margin-top: 0; }
 }
 /* phones: crop the painting to the robin on its branch (right edge) */
 @media (max-width: 640px) { .foot-art { aspect-ratio: 4 / 5; object-fit: cover; object-position: 100% 100%; margin-top: -66%; }
-  .top .menu { padding: 12px 0 12px var(--sp-4); } /* phones: Menu stays flush right, tap area grows inwards */
+  .top .menu { padding: var(--sp-3) 0 var(--sp-3) var(--sp-4); } /* phones: Menu stays flush right, tap area grows inwards */
   .hero { min-height: 0; }
   .portrait { width: 100%; }
   .hero-copy br { display: none; } /* Figma mobile: copy wraps freely */
-  .hero-top { padding-bottom: 0; } main .hero + section { padding-top: 100px; }
-  body:has(.hero.talk) .footer { padding-top: 100px; } body:has(.hero.talk) .footer::before { top: calc(100px - var(--sp-8)); } main .talk .meta { margin-top: 100px; } /* Contact has no section after the header: divider sits 100px under the copy */
-  /* every header: 100px from copy to the next section */
-  /* Figma mobile services: number flush with the row top, so 40px from the note */
-  .row { padding-top: 0; }
-  .row { padding-bottom: 48px; } .row + .row { margin-top: 36px; } /* divider-to-text space 20% tighter on phones */
+  .hero-top { padding-bottom: 0; } /* --sp-section is 100px on phones: every header sits 100px above the next section */
+  main .talk .meta { margin-top: var(--sp-section); } /* Contact has no section after the header: its details sit the same 100px down */
+  :root { --sp-row: 36px; } /* divider-to-text space tighter on phones */
+  .row { padding-top: 0; padding-bottom: calc(var(--sp-row) + var(--sp-3)); } /* title flush with the rule above */
   main .essays a, main .tenets li { padding-block: var(--sp-4); } /* 20px -> 16px */
   .meta, .row ul { line-height: var(--lh-body); }
-  /* clients: names and the CTA run in rows split by dots, like the "Download CV · LinkedIn" links */
+  /* clients: names and the CTA run in rows split by dots, like the "Download CV · LinkedIn" links; script.js orders them to fill each row at this screen width */
   .clients-list { display: flex; flex-wrap: wrap; column-gap: 0; column-count: auto; }
-  /* order packs full rows at 360–430px screens; Snowflake and Skanska stay first (order 0), the CTA last */
-  .clients .clients-list li:nth-child(12) { order: 1; } .clients .clients-list li:nth-child(10) { order: 2; } .clients .clients-list li:nth-child(5) { order: 3; } .clients .clients-list li:nth-child(11) { order: 4; }
-  .clients .clients-list li:nth-child(13) { order: 5; } .clients .clients-list li:nth-child(14) { order: 6; } .clients .clients-list li:nth-child(4) { order: 7; } .clients .clients-list li:nth-child(6) { order: 8; }
-  .clients .clients-list li:nth-child(15) { order: 9; } .clients .clients-list li:nth-child(16) { order: 10; } .clients .clients-list li:nth-child(17) { order: 11; } .clients .clients-list li:nth-child(9) { order: 12; }
-  .clients .clients-list li:nth-child(7) { order: 13; } .clients .clients-list li:nth-child(8) { order: 14; } .clients .clients-list li:nth-child(18) { order: 15; } .clients .clients-list li:nth-child(3) { order: 16; }
-  .clients .clients-list li:nth-child(19) { order: 17; }
   .clients-list li:not(:last-child)::after { content: "·" / ""; margin-inline: var(--sp-2); color: var(--grey); }
 }
 /* tablet: same system on a stacked page. Headers and text keep to 8 of 12 columns, Ways rows split the page in halves (6 + 6) */
@@ -273,19 +257,17 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   .top { grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); } .top .brand { grid-column: 1 / span 6; } .top .menu { grid-column: 7 / -1; } /* Menu starts at the right-column text, like the row descriptions */
   .st, .note, .pricing .st, .pricing .note, .clients-list, .hero-copy, .about-text { max-width: calc(66.667% - var(--gap) / 3); }
   .row { grid-template-columns: repeat(12, 1fr); }
-  .row h3 { grid-column: 1 / span 6; }
-  .row h3 { grid-row: 2; margin-bottom: 0; }
+  .row h3 { grid-column: 1 / span 6; grid-row: 2; margin-bottom: 0; }
   .row .body { grid-column: 7 / -1; grid-row: 2; }
   .pricing .cta { grid-template-columns: repeat(12, 1fr); }
   .pricing .cta .st, .pricing .cta .actions { grid-column: 7 / -1; } /* same column as the row descriptions */
 }
-/* phones: a client name must not wrap inside a half-width column */
-@media (min-width: 641px) and (max-width: 900px) { .clients-list.wide { max-width: none; } } /* Ver B: second column at half, like the Ways rows */
-/* services hero: same image as the homepage at half the height (homepage image is the rest of the first screen) */
+/* tablet: the clients list takes the full width, its second column starts at the half like the Ways rows */
+@media (min-width: 641px) and (max-width: 900px) { .clients-list.wide { max-width: none; } }
 /* narrow desktop: the hand-set breaks in hero copy and About no longer fit their columns */
 @media (min-width: 901px) and (max-width: 1279px) { .hero-copy br { display: none; } }
 @media (max-width: 767px), (min-width: 901px) and (max-width: 1279px) { #about .st br { display: none; } } /* Home intro only: its second line fits from 768; the About page heading is short enough to keep its break */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot, .shot::before { translate: none; } .shot::before { transition: none; } .js .shot::before { clip-path: none; } .btn { transition-duration: .01ms; } .hero-top > *, .hero-copy > *, main > section.in > * { animation-name: fade !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot, .shot::before { translate: none; } .shot::before { transition: none; } .js .shot::before { clip-path: none; } .hero-top > *, .hero-copy > *, main > section.in > * { animation-name: fade !important; } }
 
 /* Hero entrance: staggered rise */
 .hero h1, .hero-copy > * { animation: rise 900ms var(--ease-out) var(--d, 0ms) both; }
@@ -301,7 +283,6 @@ main > section.in > .st { --d: 0ms; }
 /* Contact: same header block as Home, no media block under it */
 .hero.talk { min-height: 0; }
 .talk .meta { margin-top: var(--sp-7); }
-.meta dd .dot { margin-inline: var(--sp-3); color: var(--grey); }
 
 /* About writing: index rows, one clickable line per essay between rules */
 .writing .st { margin-bottom: var(--sp-2); } /* title + note, same pattern as Clients */
@@ -346,7 +327,11 @@ main > section.in > .st { --d: 0ms; }
   .svcs h3 { margin-bottom: var(--sp-1); }
   .svcs .p::before { content: "·" / ""; margin-inline: var(--sp-2); color: var(--grey); }
   .svcs a > :nth-child(n+3) { color: var(--c-ink-3); }
-  .hero.full { --hdr: calc(2 * var(--sp-3) + var(--fs-body) * var(--lh-body)); }
   .hero.full h1 { font-size: 12vw; }
 }
-@media (max-width: 640px) { .rows { padding-top: 36px; } } /* phones: same 36px after the rule as between rows */
+
+/* touch screens: small links get a 44px tap height from an invisible hit area, so nothing moves */
+@media (pointer: coarse) {
+  .top .logo, .top nav > a, .footer a, .rec .links a, .actions a { position: relative; }
+  :is(.top .logo, .top nav > a, .footer a, .rec .links a, .actions a)::after { content: ""; position: absolute; inset: 50% 0 auto; height: var(--tap); translate: 0 -50%; }
+}
