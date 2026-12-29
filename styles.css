@@ -17,7 +17,7 @@
   --font: "Geist", system-ui, sans-serif; --fw: 400; --fw-bold: 600;
   --fs-small: 12px; --fs-body: 14px; --fs-h2: 26px; --fs-h1: 60px;
   --fs-line: clamp(26px, 2.8vw, 40px); /* manifesto tenets */
-  --lh-h1: 1; --lh-head: 1.2; --lh-body: 1.3; --lh-small: 1.36;
+  --lh-h1: 1; --lh-head: 1.2; --lh-body: 1.5; --lh-small: 1.36;
   --ls-head: -.02em; --ls-body: 0;
   /* space scale (the reference's 4/10/14/20/30/40 rhythm) */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 32px; --sp-7: 40px; --sp-8: 80px;
@@ -54,6 +54,10 @@ section { padding-top: var(--sp-section); }
 .hero h1 { text-wrap: balance; grid-column: 1 / span 8; font-size: var(--fs-h1); font-weight: var(--fw); line-height: var(--lh-h1); letter-spacing: var(--ls-head); }
 .hero-copy { grid-column: 9 / -1; }
 .hero-copy p { text-wrap: pretty; }
+/* Home hero fills the first screen: headline and copy sit on its bottom edge, copy stays in columns 9-12. --hdr is the sticky header: its padding plus one body line */
+.hero.full { --hdr: calc(2 * var(--sp-4) + var(--fs-body) * var(--lh-body)); display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - var(--hdr)); }
+.hero.full .hero-top { align-items: last baseline; padding-bottom: var(--sp-7); }
+.hero.full h1 { font-size: clamp(var(--fs-h1), 8vw, 160px); } /* "earns its place" still fits columns 1-8 at every desktop width */
 .top nav a[aria-current="page"], .top .logo[aria-current="page"] { font-weight: 600; }
 .top nav a:hover { text-decoration: none; }
 .actions { grid-column: 1 / -1; margin-top: var(--sp-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) 20px; }
@@ -90,10 +94,9 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .pricing .st { max-width: calc((100% - var(--gap)) / 2); }
 .pricing .note { max-width: calc((100% - 2 * var(--gap)) / 3); } /* .pricing is not a grid: keep text inside one big column */
 .pricing .note { margin-bottom: 0; }
-.rows { margin-top: var(--sp-7); } /* Figma: 40px after the note */
+.rows { margin-top: var(--sp-7); border-top: var(--rule); padding-top: calc(var(--sp-7) + var(--sp-5)); } /* 40px after the note, then a rule and the same 80px air every row gets after its rule */
 .row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); grid-template-rows: auto 1fr; align-items: start; border-bottom: var(--rule); padding: var(--sp-5) 0 calc(var(--sp-7) + var(--sp-5)); }
 .row + .row { margin-top: calc(var(--sp-7) + var(--sp-5)); } /* Figma: rule closes each row, 60px air before the next one */
-.row .n { grid-column: 1 / span 4; font-size: clamp(2rem, 3vw, 2.75rem); line-height: var(--lh-head); letter-spacing: var(--ls-head); color: var(--muted); margin-bottom: var(--sp-6); }
 .row h3 { grid-column: 1 / span 4; grid-row: 2; margin: 0; font-size: var(--fs-h2); font-weight: var(--fw); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
 .row .body { grid-column: 9 / -1; grid-row: 2; }
 .row .lead { margin-bottom: var(--sp-4); }
@@ -142,7 +145,7 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 @media (max-width: 640px) {
   .shot:nth-child(4n+1) { --span: 10; margin-bottom: var(--sp-7); }
   .shot:nth-child(4n+2) { --start: 5; --span: 7; }
-  .shot:nth-child(4n+3) { --span: 7; }
+  .shot:nth-child(4n+3) { --span: 7; margin-top: var(--sp-7); } /* columns overlap on phones, so shots 2 and 3 need a gap */
   .shot:nth-child(4n) { --start: 4; --span: 7; margin-block: var(--sp-7); }
 }
 @media (hover: hover) and (pointer: fine) { .shot:hover::before { transform: scale(1.03); } }
@@ -214,8 +217,7 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   .pricing .cta { grid-template-columns: 1fr; }
   .pricing .cta .st, .pricing .cta .actions { grid-column: 1; }
   .row { grid-template-columns: 1fr; }
-  .row .n, .row h3, .row .body { grid-column: 1; grid-row: auto; }
-  .row .n { margin-bottom: var(--sp-6); }
+  .row h3, .row .body { grid-column: 1; grid-row: auto; }
   .row h3 { margin-bottom: var(--sp-4); }
   .st { grid-column: 1; max-width: none; margin-bottom: 0; }
   .about.grid { row-gap: var(--sp-5); }
@@ -224,10 +226,9 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   .about-text { max-width: 60ch; grid-row: 2; }
   main .clients.grid, main .writing.grid { row-gap: 0; } /* title to note is .clients .st margin (8px), same as Services */
   .clients .note { margin-bottom: var(--sp-7); } /* 40px to the list, as on desktop */
-  /* Figma mobile clients: two columns of 7, long names (11, 12) close column one */
-  .clients-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); grid-auto-flow: column; column-gap: var(--sp-6); }
+  /* tablet clients: two columns of 10, filled top to bottom */
+  .clients-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(10, auto); grid-auto-flow: column; column-gap: var(--sp-6); }
   .clients-list li { white-space: nowrap; } .clients-list li:has(a) { white-space: normal; } /* the CTA may wrap on narrow phones */
-  .clients-list li:nth-child(n+6):nth-child(-n+10), .clients-list li:nth-child(n+13) { order: 1; }
   .clients .st, .pricing > .st, .lab .st, .contact h2 { font-size: 26px; } /* section titles keep desktop size */
   main .hero-top.grid { row-gap: 0; }
   .note { margin-bottom: var(--sp-4); }
@@ -257,9 +258,14 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   main .essays a, main .tenets li { padding-block: var(--sp-4); } /* 20px -> 16px */
   .meta, .row ul { line-height: var(--lh-body); }
   /* clients: names and the CTA run in rows split by dots, like the "Download CV · LinkedIn" links */
-  .clients-list { display: block; column-count: auto; }
-  .clients-list li { display: inline-block; } /* inline-block: rows can wrap between names (no spaces in the markup) */
-  .clients-list li:not(:last-child)::after { content: "·" / ""; margin-inline: var(--sp-4); color: var(--grey); }
+  .clients-list { display: flex; flex-wrap: wrap; column-gap: 0; column-count: auto; }
+  /* order packs full rows at 360–430px screens; Snowflake and Skanska stay first (order 0), the CTA last */
+  .clients .clients-list li:nth-child(12) { order: 1; } .clients .clients-list li:nth-child(10) { order: 2; } .clients .clients-list li:nth-child(5) { order: 3; } .clients .clients-list li:nth-child(11) { order: 4; }
+  .clients .clients-list li:nth-child(13) { order: 5; } .clients .clients-list li:nth-child(14) { order: 6; } .clients .clients-list li:nth-child(4) { order: 7; } .clients .clients-list li:nth-child(6) { order: 8; }
+  .clients .clients-list li:nth-child(15) { order: 9; } .clients .clients-list li:nth-child(16) { order: 10; } .clients .clients-list li:nth-child(17) { order: 11; } .clients .clients-list li:nth-child(9) { order: 12; }
+  .clients .clients-list li:nth-child(7) { order: 13; } .clients .clients-list li:nth-child(8) { order: 14; } .clients .clients-list li:nth-child(18) { order: 15; } .clients .clients-list li:nth-child(3) { order: 16; }
+  .clients .clients-list li:nth-child(19) { order: 17; }
+  .clients-list li:not(:last-child)::after { content: "·" / ""; margin-inline: var(--sp-2); color: var(--grey); }
 }
 /* tablet: same system on a stacked page. Headers and text keep to 8 of 12 columns, Ways rows split the page in halves (6 + 6) */
 @media (min-width: 641px) and (max-width: 900px) {
@@ -267,8 +273,7 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   .top { grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); } .top .brand { grid-column: 1 / span 6; } .top .menu { grid-column: 7 / -1; } /* Menu starts at the right-column text, like the row descriptions */
   .st, .note, .pricing .st, .pricing .note, .clients-list, .hero-copy, .about-text { max-width: calc(66.667% - var(--gap) / 3); }
   .row { grid-template-columns: repeat(12, 1fr); }
-  .row .n, .row h3 { grid-column: 1 / span 6; }
-  .row .n { grid-row: 1; }
+  .row h3 { grid-column: 1 / span 6; }
   .row h3 { grid-row: 2; margin-bottom: 0; }
   .row .body { grid-column: 7 / -1; grid-row: 2; }
   .pricing .cta { grid-template-columns: repeat(12, 1fr); }
@@ -324,3 +329,24 @@ main > section.in > .st { --d: 0ms; }
 .manifest .claim del { color: var(--c-ink-3); text-decoration-thickness: 1px; }
 .manifest .actions { margin-top: var(--sp-5); }
 @media (max-width: 900px) { main .manifest.grid { row-gap: 0; } .manifest .claim { grid-column: 1; } .tenets li { padding-block: var(--sp-5); } .manifest .claim { margin-top: var(--sp-8); } }
+
+/* Home services: one row per way of working, like the Writing index; each row opens its section on Services */
+.svcs { margin-top: var(--sp-7); border-bottom: var(--rule); }
+.svcs a, .svcs-head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: baseline; border-top: var(--rule); padding: var(--sp-5) 0; }
+.svcs-head { padding-block: var(--sp-3); color: var(--c-ink-3); }
+.svcs :is(a, .svcs-head) > :nth-child(1) { grid-column: 1 / span 4; } .svcs :is(a, .svcs-head) > :nth-child(2) { grid-column: 5 / span 4; }
+.svcs :is(a, .svcs-head) > :nth-child(3) { grid-column: 9 / span 2; } .svcs :is(a, .svcs-head) > :nth-child(4) { grid-column: 11 / span 2; }
+.svcs h3 { margin: 0; font-size: var(--fs-h2); font-weight: var(--fw); line-height: var(--lh-head); letter-spacing: var(--ls-head); text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .svcs a:hover { text-decoration: none; } .svcs a:hover h3 { text-decoration: underline; text-decoration-color: var(--c-brand); text-decoration-thickness: 2px; } }
+/* stacked: title, best for, then timeline · pricing on one line; the header row goes */
+@media (max-width: 900px) {
+  .svcs-head { display: none; }
+  .svcs a { grid-template-columns: auto 1fr; column-gap: 0; row-gap: var(--sp-2); }
+  .svcs :is(a, .svcs-head) > :is(:nth-child(1), :nth-child(2)) { grid-column: 1 / -1; } .svcs :is(a, .svcs-head) > :nth-child(3) { grid-column: 1; } .svcs :is(a, .svcs-head) > :nth-child(4) { grid-column: 2; } /* same selector weight as the desktop columns */
+  .svcs h3 { margin-bottom: var(--sp-1); }
+  .svcs .p::before { content: "·" / ""; margin-inline: var(--sp-2); color: var(--grey); }
+  .svcs a > :nth-child(n+3) { color: var(--c-ink-3); }
+  .hero.full { --hdr: calc(2 * var(--sp-3) + var(--fs-body) * var(--lh-body)); }
+  .hero.full h1 { font-size: 12vw; }
+}
+@media (max-width: 640px) { .rows { padding-top: 36px; } } /* phones: same 36px after the rule as between rows */
