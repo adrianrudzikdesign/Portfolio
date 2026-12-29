@@ -36,7 +36,8 @@ html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust:
 body { color: var(--text); font: var(--fw) var(--fs-body)/var(--lh-body) var(--font); letter-spacing: var(--ls-body); -webkit-font-smoothing: antialiased; font-kerning: normal; }
 /* Grain: fixed overlay so it also covers the solid sticky header and mobile menu.
    grain.png is the old SVG fractal noise (multiply, 26%) baked to black-with-alpha: same look, no blend mode to composite on every scroll frame. 2x tile for sharp screens */
-body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: url("assets/grain.png") 0 0 / 160px 160px; }
+/* Same tile stacked twice, aligned so the specks add up: about twice the grain. Add or drop a layer to tune */
+body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: url("assets/grain.png") 0 0 / 160px 160px, url("assets/grain.png") 0 0 / 160px 160px; }
 a, a.g { color: var(--text); text-decoration: none; }
 ul { list-style: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
@@ -156,8 +157,8 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 .contact .actions { margin-top: var(--sp-5); }
 /* sits above the painting, which slides up under the columns */
 .footer { position: relative; z-index: 1; padding-top: var(--sp-section); row-gap: var(--sp-row); } /* columns one section-gap below the top, the divider 80px above them */
-/* divider between the contact CTA and the footer */
-.footer::before { content: ""; position: absolute; top: calc(var(--sp-section) - var(--sp-8)); left: var(--pad); right: var(--pad); border-top: 1px solid var(--line-soft); }
+/* divider above the footer, Contact only: that page has no scroll, so nothing else separates the two */
+main:has(.talk) ~ .reveal .footer::before { content: ""; position: absolute; top: calc(var(--sp-section) - var(--sp-8)); left: var(--pad); right: var(--pad); border-top: 1px solid var(--line-soft); }
 /* column titles share the h3 style used in Services / Ways to work */
 .footer span { display: block; color: var(--text); font-weight: var(--fw-bold); margin-bottom: var(--sp-3); }
 .footer a { display: block; }
@@ -226,7 +227,7 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   main .hero-top.grid { row-gap: 0; }
   .note { margin-bottom: var(--sp-4); }
   main .lab .grid { row-gap: var(--sp-2); }
-  .lab .note { margin-bottom: 0; }
+  .lab .note { max-width: none; text-wrap: wrap; margin-bottom: 0; } /* fills the full width, like the title */
   .lab .st { max-width: none; text-wrap: pretty; margin-bottom: 0; } /* Lab title runs the full width on tablet and phone */
   .contact > * { width: auto; }
   .footer { grid-template-columns: 1fr 1fr; padding-bottom: var(--sp-7); row-gap: var(--sp-1); }
@@ -270,14 +271,14 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot, .shot::before { translate: none; } .shot::before { transition: none; } .js .shot::before { clip-path: none; } .hero-top > *, .hero-copy > *, main > section.in > * { animation-name: fade !important; } }
 
 /* Hero entrance: staggered rise */
-.hero h1, .hero-copy > * { animation: rise 900ms var(--ease-out) var(--d, 0ms) both; }
+.hero h1, .hero-copy > * { animation: rise 990ms var(--ease-out) var(--d, 0ms) both; }
 .hero-copy > * { --d: 140ms; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes fade { from { opacity: 0; } }
 
 /* Section entrance: once per view, title first, content 120ms after; same rise as the hero (Shots keep their own wipe) */
 .js main > section:not(.hero, .lab):not(.in) > * { opacity: 0; }
-main > section.in > * { animation: rise 900ms var(--ease-out) var(--d, 120ms) backwards; } /* backwards: nothing lingers after it ends */
+main > section.in > * { animation: rise 990ms var(--ease-out) var(--d, 120ms) backwards; } /* backwards: nothing lingers after it ends */
 main > section.in > .st { --d: 0ms; }
 
 /* Contact: same header block as Home, no media block under it */
