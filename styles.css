@@ -160,7 +160,7 @@ li, dd { text-wrap: balance; } /* short items: even lines, never one long word a
 /* divider above the footer, Contact only: that page has no scroll, so nothing else separates the two */
 main:has(.talk) ~ .reveal .footer::before { content: ""; position: absolute; top: calc(var(--sp-section) - var(--sp-8)); left: var(--pad); right: var(--pad); border-top: 1px solid var(--line-soft); }
 /* column titles share the h3 style used in Services / Ways to work */
-.footer span { display: block; color: var(--text); font-weight: var(--fw-bold); margin-bottom: var(--sp-3); }
+.footer span { display: block; color: var(--text); font-weight: var(--fw-bold); margin-bottom: var(--sp-1); }
 .footer a { display: block; }
 .footer a + a { margin-top: var(--sp-5); }
 .footer p { line-height: var(--lh-body); }
@@ -233,7 +233,6 @@ main { position: relative; z-index: 1; background: var(--bg); padding-bottom: va
   .footer { grid-template-columns: 1fr 1fr; padding-bottom: var(--sp-7); row-gap: var(--sp-1); }
   .footer > p { grid-column: 1 / -1; } /* name, inquiries, follow and legal stack */
   .footer > p:not(.legal) { margin-bottom: calc(var(--sp-7) - var(--sp-1)); }
-  .footer a { padding-block: var(--sp-1); }
   .footer a + a { margin-top: 0; }
 }
 /* phones: crop the painting to the robin on its branch (right edge) */
